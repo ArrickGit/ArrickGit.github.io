@@ -11,6 +11,8 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 - `style.css`: styles
 - `assets/`: fonts, screenshots and [GSAP](https://gsap.com) 3.13.0
 
+After changing any `.js` file or `style.css`, raise the `?v=` number on all four links in `index.html`. Otherwise returning visitors get the new page with old scripts for up to ten minutes.
+
 To preview it locally, run `python3 -m http.server` and open <http://localhost:8000>. Add `?at=rift-rush` (or any building's id) to start at that door.
 
 The demos are ports of code in other repos, so update them together:
