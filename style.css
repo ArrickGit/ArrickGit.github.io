@@ -63,6 +63,7 @@ nav .btn:hover { text-decoration: none; }
 .intro { position: absolute; left: var(--gut); top: clamp(1rem, 3.5vh, 2.25rem); max-width: 35rem; transition: opacity .25s, visibility .25s; }
 .away .intro { opacity: 0; visibility: hidden; }
 .lede { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.35; }
+.updated { display: block; margin-top: .4rem; font-size: 1rem; }
 .js #name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #name { font-size: 4rem; margin-bottom: 1rem; }
 .how { font-weight: 600; }
@@ -97,6 +98,7 @@ html:not(.js) :is(#town, .how, canvas[data-place]) { display: none; }
     .stage { min-height: 0; height: calc(100svh - var(--bar)); }
     .intro { display: flex; align-items: center; gap: 1rem; top: .6rem; max-width: calc(100% - 2 * var(--gut)); }
     .lede { font-size: .92rem; max-width: 25rem; }
+    .updated { display: inline; font-size: inherit; }
     .intro .actions { margin: 0; flex-wrap: nowrap; } .intro .btn { min-height: 2.75rem; font-size: .95rem; white-space: nowrap; }
     .how, .how.touch, .stage:not(.started) .kopi { display: none; }
     .prompts { bottom: 1rem; inset-inline: 11rem 7rem; }
