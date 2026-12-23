@@ -2,72 +2,408 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arrick's GitHub Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arrick Ang</title>
+    <meta name="description" content="Arrick Ang, Computer Science student at the National University of Singapore. Bots, games and automation tools, and most recently a software engineer intern at Seagate.">
+    <link rel="canonical" href="https://arrickgit.github.io/">
+    <meta name="theme-color" content="#1b5bc9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#143f8f" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Arrick Ang">
+    <meta property="og:description" content="Computer Science student at NUS. I build bots, games and automation tools.">
+    <meta property="og:url" content="https://arrickgit.github.io/">
+    <meta property="og:image" content="https://arrickgit.github.io/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arrick Ang, with memory game cards showing his projects">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arrick Ang",
+        "url": "https://arrickgit.github.io/",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "National University of Singapore" },
+        "sameAs": ["https://github.com/ArrickGit", "https://www.linkedin.com/in/arrick-ang-7628991b2/"]
+    }
+    </script>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>Welcome to Arrick's GitHub Website</h1>
-        <nav>
-            <a href="#about">About Me</a>
-            <a href="#projects">My Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- About Me Section -->
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            Hello! I'm Arrick, a Computer Science student studying in National University of Singapore(NUS).
+<!-- Card artwork, reused by the memory game -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="face-music" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#6b5ce0"/>
+        <circle cx="50" cy="66" r="40" fill="#5647c9"/>
+        <path d="M22 70V60a28 28 0 0 1 56 0v10" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <rect x="14" y="64" width="17" height="28" rx="8" fill="#fff"/><rect x="69" y="64" width="17" height="28" rx="8" fill="#fff"/>
+        <path d="M25 64c4 0 6 4 6 8v12c0 4-2 8-6 8zM80 64c4 0 6 4 6 8v12c0 4-2 8-6 8z" fill="#cfc9fa"/>
+        <path d="M45 85V62l15-4v22" fill="none" stroke="#ffd35c" stroke-width="4.5" stroke-linejoin="round"/>
+        <ellipse cx="41" cy="86" rx="6" ry="4.6" fill="#ffd35c"/><ellipse cx="56" cy="81" rx="6" ry="4.6" fill="#ffd35c"/>
+    </symbol>
+    <symbol id="face-sword" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#121d3b"/>
+        <path d="M78 6C48 34 66 56 40 74 28 84 26 104 14 121c30-14 34-34 48-46C84 56 70 34 78 6z" fill="#e2353f"/>
+        <path d="M74 20C54 40 68 58 46 76 36 86 34 98 28 108c18-12 22-26 32-36C76 56 66 40 74 20z" fill="#ff8a7a"/>
+        <g transform="rotate(38 50 62)">
+            <path d="M43 22l7-12 7 12v56H43z" fill="#eef3ff"/><path d="M50 10l7 12v56h-7z" fill="#aebbdc"/>
+            <rect x="31" y="78" width="38" height="7" rx="3.5" fill="#ffd35c"/><rect x="46" y="85" width="8" height="18" fill="#7b4a2e"/><circle cx="50" cy="107" r="5.5" fill="#ffd35c"/>
+        </g>
+    </symbol>
+    <symbol id="face-agent" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#ff8062"/>
+        <path d="M0 98h100v27H0z" fill="#e8654a"/>
+        <path d="M30 92l-9 13M70 92l9 13" stroke="#7a2417" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="26" cy="35" r="12" fill="#7a2417"/><circle cx="74" cy="35" r="12" fill="#7a2417"/>
+        <circle cx="50" cy="66" r="35" fill="#7a2417"/><circle cx="50" cy="66" r="27" fill="#fff4ec"/>
+        <path d="M50 39a27 27 0 0 1 0 54z" fill="#ffdccb"/>
+        <path d="M37 67l9 10 18-22" fill="none" stroke="#1a8f63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="face-recruit" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#ffcf4d"/>
+        <path d="M36 0h10l8 30h-8zM64 0H54l-8 30h8z" fill="#e2353f"/>
+        <rect x="20" y="30" width="60" height="78" rx="8" fill="#d9a520"/><rect x="18" y="27" width="60" height="78" rx="8" fill="#fff"/>
+        <rect x="40" y="33" width="16" height="5" rx="2.5" fill="#c4cde0"/>
+        <circle cx="48" cy="56" r="10" fill="#1b5bc9"/><path d="M30 84c0-11 8-16 18-16s18 5 18 16z" fill="#1b5bc9"/>
+        <rect x="30" y="91" width="36" height="5" rx="2.5" fill="#c4cde0"/>
+        <circle cx="76" cy="99" r="14" fill="#1a8f63"/><path d="M69.500 99l5 5 8-9.500" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="face-tile" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#1a8f63"/>
+        <rect x="16" y="20" width="70" height="92" rx="9" fill="#0e6646"/><rect x="14" y="14" width="70" height="92" rx="9" fill="#d8d2bd"/><rect x="14" y="12" width="70" height="87" rx="9" fill="#fffdf4"/>
+        <g fill="none" stroke="#16213d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 33h44M49 21v69M34 43h30v21H34zM34 53.500h30M47 66C42 75 34 82 26 86M51 66c5 9 13 16 21 20"/></g>
+    </symbol>
+    <symbol id="face-stamp" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#8fc6ff"/>
+        <g transform="rotate(-6 50 62)">
+            <rect x="17" y="20" width="70" height="90" fill="#5a9ee6"/>
+            <rect x="15" y="16" width="70" height="90" fill="#fff" stroke="#fff" stroke-width="7" stroke-dasharray="0.100 9.900" stroke-linecap="round"/>
+            <rect x="22" y="23" width="56" height="76" fill="#ffd9a8"/><circle cx="61" cy="44" r="10" fill="#e2353f"/>
+            <path d="M22 80l20-26 14 17 8-9 14 18v19H22z" fill="#6b3fa0"/><path d="M42 54l14 17-9 28H22V80z" fill="#8a5bc4"/>
+        </g>
+        <path d="M58 100c8-6 14 6 22 0s12 4 20-1M58 109c8-6 14 6 22 0s12 4 20-1" fill="none" stroke="#16213d" stroke-width="3" opacity=".75"/>
+    </symbol>
+    <symbol id="face-vaccine" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#e2353f"/>
+        <path d="M38 0h24v125H38zM0 50h100v25H0z" fill="#ee5a60"/>
+        <g transform="rotate(42 50 62)">
+            <rect x="48.500" y="96" width="3" height="24" fill="#dfe6f5"/><path d="M42 88h16l-4 9h-8z" fill="#aebbdc"/>
+            <rect x="36" y="32" width="28" height="57" rx="4" fill="#fff"/><path d="M40 55h20v30H40z" fill="#8fc6ff"/><path d="M52 55h8v30h-8z" fill="#5a9ee6"/>
+            <rect x="29" y="28" width="42" height="7" rx="3.500" fill="#dfe6f5"/><rect x="46" y="12" width="8" height="18" fill="#aebbdc"/><rect x="37" y="6" width="26" height="8" rx="4" fill="#fff"/>
+        </g>
+    </symbol>
+    <symbol id="face-book" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#0f7f8c"/>
+        <path d="M8 44c16-7 32-5 42 4 10-9 26-11 42-4v58c-16-6-32-5-42 3-10-8-26-9-42-3z" fill="#0a5661"/>
+        <path d="M12 38c15-6 29-4 38 4v57c-9-7-23-8-38-3z" fill="#fff"/><path d="M88 38c-15-6-29-4-38 4v57c9-7 23-8 38-3z" fill="#d5e8ee"/>
+        <path d="M20 51c8-2 15-1 22 2M20 62c8-2 15-1 22 2M20 73c8-2 15-1 22 2" stroke="#8fb3bd" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+        <path d="M58 53c7-3 14-4 22-2M58 64c7-3 11-3 14-3" stroke="#e2353f" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+        <path d="M69 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd35c"/>
+    </symbol>
+    <symbol id="back" viewBox="0 0 100 125">
+        <rect width="100" height="125" fill="#fff"/><rect x="6" y="6" width="88" height="113" rx="5" fill="var(--back)"/>
+        <rect x="13" y="13" width="74" height="99" rx="3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.500"/>
+        <g fill="#fff" fill-opacity=".38"><path id="pip" d="M50 26l7 10-7 10-7-10z"/><use href="#pip" x="-20"/><use href="#pip" x="20"/><use href="#pip" y="26.500"/><use href="#pip" x="-20" y="26.500"/><use href="#pip" x="20" y="26.500"/><use href="#pip" y="53"/><use href="#pip" x="-20" y="53"/><use href="#pip" x="20" y="53"/></g>
+    </symbol>
+</svg>
+
+<header class="hero band">
+    <nav aria-label="Main">
+        <a class="brand" href="#main">Arrick Ang</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#earlier">Earlier work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="wrap hero-grid" id="main" tabindex="-1">
+        <div class="intro">
+            <h1>Arrick Ang</h1>
+            <p class="lede">Computer Science student at the National University of Singapore. I build bots, games and automation tools, and most recently interned as a software engineer at Seagate.</p>
+            <p class="open">Open to internships and collaborative projects.</p>
+            <p class="actions">
+                <a class="btn solid" href="#projects">See my projects</a>
+                <a class="btn" href="https://github.com/ArrickGit">GitHub</a>
+                <a class="btn" href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a>
+            </p>
+        </div>
+
+        <section class="game" aria-labelledby="game-title">
+            <div class="game-head">
+                <h2 id="game-title">Memory game</h2>
+                <p><span id="time">00:00</span> <span class="dim">time</span></p>
+                <p><span id="left">8</span> <span class="dim">pairs left</span></p>
+            </div>
+            <div class="board" id="board" role="group" aria-label="Sixteen cards, eight pairs"></div>
+            <noscript><p>The memory game needs JavaScript. Everything else on this page works without it.</p></noscript>
+            <p class="status" id="status" role="status">Every card is one of my projects. Deal to shuffle them and start.</p>
+            <div class="game-actions">
+                <button class="btn solid" id="deal" type="button">Deal the cards</button>
+                <label class="btn" for="own">Use your own 8 pictures</label>
+                <input id="own" type="file" accept="image/*" multiple aria-describedby="own-note">
+                <button class="btn" id="mine" type="button" hidden>Back to my cards</button>
+            </div>
+            <p class="note" id="own-note">Your pictures stay in this browser. <span id="best"></span></p>
+        </section>
+    </div>
+</header>
+
+<main>
+    <section class="band" id="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+            <h2 id="projects-title">Projects</h2>
+
+            <article class="project" id="discord-bot">
+                <div class="about-project">
+                    <h3>Discord Music Bot</h3>
+                    <p>A self-hosted, multi-server bot that plays YouTube, SoundCloud and Spotify links, and learns each person's taste so it can pick the next song.</p>
+                    <ul>
+                        <li>Each server gets its own queue, volume, loop mode and settings.</li>
+                        <li>After a restart it rejoins and picks the song up where it stopped.</li>
+                        <li>Deploying is a <code>git push</code>: the server checks for new commits every minute.</li>
+                    </ul>
+                    <p class="tech">Python, SQLite, Docker</p>
+                    <p><a href="https://github.com/ArrickGit/discord-bot">Discord Music Bot on GitHub</a></p>
+                </div>
+                <div class="demo" id="taste">
+                    <h4>Would the bot pick this song for you?</h4>
+                    <p>Change your history with one song. The score uses the bot's real weights.</p>
+                    <div class="demo-cols">
+                        <form class="controls" id="taste-form">
+                            <fieldset>
+                                <legend>Your rating</legend>
+                                <div class="seg">
+                                    <label><input type="radio" name="rating" value="none">None</label>
+                                    <label><input type="radio" name="rating" value="good" checked>Like</label>
+                                    <label><input type="radio" name="rating" value="not_now">Not now</label>
+                                    <label><input type="radio" name="rating" value="bad">Dislike</label>
+                                </div>
+                            </fieldset>
+                            <label for="t-artist">Other songs you like by this artist <output id="o-artist">1</output></label>
+                            <input id="t-artist" type="range" min="0" max="4" value="1">
+                            <label for="t-finished">Times you finished it <output id="o-finished">3</output></label>
+                            <input id="t-finished" type="range" min="0" max="8" value="3">
+                            <label for="t-skipped">Times you skipped it early <output id="o-skipped">1</output></label>
+                            <input id="t-skipped" type="range" min="0" max="5" value="1">
+                            <label for="t-recent">Last played in this server</label>
+                            <select id="t-recent">
+                                <option value="old">Over a day ago</option>
+                                <option value="day" selected>Within the past day</option>
+                                <option value="hours">Within the past two hours</option>
+                            </select>
+                        </form>
+                        <div class="result" aria-live="polite">
+                            <p class="big" id="taste-score">61</p>
+                            <p id="taste-verdict">In the running for /random.</p>
+                            <div id="taste-bars" class="bars"></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="rift-rush">
+                <div class="about-project">
+                    <h3>Rift Rush</h3>
+                    <p>A 2.5D action roguelite for Roblox, playable on PC, mobile and console, with weapon reforging and rebirths for long-term progress.</p>
+                    <ul>
+                        <li>Eight weapons and 20 upgrade cards, ten of which reshape your attacks.</li>
+                        <li>The server decides damage, currency and rolls, so a modified client can't cheat them.</li>
+                        <li>Two pity counters cap how unlucky a player can get.</li>
+                    </ul>
+                    <p class="tech">Luau, Rojo</p>
+                    <p><a href="https://github.com/ArrickGit/Rift-Rush">Rift Rush on GitHub</a></p>
+                </div>
+                <div class="demo night" id="reforge">
+                    <h4>Reforge a weapon</h4>
+                    <p>The game's real odds and pity rules, ported from its Luau config.</p>
+                    <p class="roll" id="roll" role="status">Roll to reforge your greatsword.</p>
+                    <div class="tiers" id="tiers"></div>
+                    <p id="pity">Epic or better within 13 rolls, Legendary or better within 60.</p>
+                    <p class="actions">
+                        <button class="btn solid" id="roll1" type="button">Roll once</button>
+                        <button class="btn" id="roll10" type="button">Roll 10 times</button>
+                        <button class="btn" id="roll0" type="button">Reset</button>
+                    </p>
+                </div>
+            </article>
+
+            <article class="project" id="openclaw">
+                <div class="about-project">
+                    <h3>Agent Workflows on OpenClaw</h3>
+                    <p>Scheduled workflows I built on OpenClaw, an open-source, self-hosted AI assistant made by others. My rule: a plausible model response does not count as success.</p>
+                    <ul>
+                        <li>Four workflows: a stock observer, a game-market monitor, an internship search and a home media library.</li>
+                        <li>A run is only done once its output is validated and saved.</li>
+                        <li>A source that fails to load never marks a listing as closed.</li>
+                    </ul>
+                    <p class="tech">Python</p>
+                    <p><a href="https://github.com/ArrickGit/openclaw-agent-system">Write-up and simulated demos on GitHub</a></p>
+                </div>
+                <div class="demo" id="dedupe">
+                    <h4>Have we seen this listing before?</h4>
+                    <p>Each listing is cleaned up, then hashed. Edit either one and watch its ID.</p>
+                    <form class="listings" id="dedupe-form">
+                        <fieldset>
+                            <legend>First scan</legend>
+                            <label for="item-a">Item</label><input id="item-a" type="text" value=" Moonlit  LANTERN " autocomplete="off" spellcheck="false">
+                            <label for="price-a">Price in coins</label><input id="price-a" type="text" inputmode="numeric" value="1,200" autocomplete="off">
+                            <p>ID <code id="id-a">91bfec3c1af1d70b</code></p>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Second scan</legend>
+                            <label for="item-b">Item</label><input id="item-b" type="text" value="moonlit lantern" autocomplete="off" spellcheck="false">
+                            <label for="price-b">Price in coins</label><input id="price-b" type="text" inputmode="numeric" value="1200" autocomplete="off">
+                            <p>ID <code id="id-b">91bfec3c1af1d70b</code></p>
+                        </fieldset>
+                    </form>
+                    <p class="verdict" id="dedupe-verdict" role="status">Same ID, so the second listing is dropped as a duplicate.</p>
+                    <p class="note">Simulated listings. IDs are the first 16 characters of a SHA-256 hash.</p>
+                </div>
+            </article>
+
+            <div class="pair">
+                <article id="recruiterplus">
+                    <img src="assets/img/recruiterplus.webp" width="1280" height="752" loading="lazy" alt="RecruiterPlus window: a command box, a list of candidates marked Interviewed or Not Interviewed, and a details panel">
+                    <h3>RecruiterPlus</h3>
+                    <p>A desktop app for managing interview details, driven by typed commands. Built by a team of five for the NUS module CS2103, on top of AddressBook-Level3.</p>
+                    <p>I had 43 pull requests merged, covering the interface, the help window, the remark and unmark commands, and the user and developer guides.</p>
+                    <p class="tech">Java</p>
+                    <p><a href="https://ay2526s2-cs2103-f09-2.github.io/tp/">RecruiterPlus website</a> <a href="https://github.com/AY2526S2-CS2103-F09-2/tp">Source on GitHub</a></p>
+                </article>
+                <article id="memory-game">
+                    <img src="assets/img/memory-game.webp" width="1280" height="720" loading="lazy" alt="The original Unity memory game: a four by four grid of blue cards on grass, with a matching pair of mahjong tiles turned over">
+                    <h3>Custom Memory Card Game</h3>
+                    <p>The Unity original of the game at the top of this page. Match eight pairs against the clock, using the built-in pictures or eight of your own.</p>
+                    <p>Blue card backs mean the basic deck and red ones mean your own pictures. The web version keeps that rule.</p>
+                    <p class="tech">Unity, C#</p>
+                    <p><a href="https://github.com/ArrickGit/Custom-Memory-Card-Game">Custom Memory Card Game on GitHub</a></p>
+                </article>
+            </div>
+
+            <h3 class="small-title">Smaller builds</h3>
+            <ul class="small">
+                <li><a href="https://github.com/ArrickGit/Sneeze-Bless-Telegram-Bot">Sneeze Bless Bot</a><p>A Telegram bot that keeps score of who says "bless you" first in a group chat.</p><p class="tech">Python, FastAPI, MongoDB</p></li>
+                <li><a href="https://marketplace-monitor-blue.vercel.app">Marketplace Monitor</a><p>A live site charting daily prices and short-term trends for game marketplace items.</p><p class="tech">JavaScript, Chart.js</p></li>
+                <li><a href="https://github.com/ArrickGit/audio-checker">Audio Checker</a><p>Compares voice-over lengths across eight languages and reports the differences as a CSV.</p><p class="tech">Python</p></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="band tint" id="experience" aria-labelledby="experience-title">
+        <div class="wrap">
+            <h2 id="experience-title">Experience</h2>
+            <ol class="roles">
+                <li class="latest">
+                    <div><h3>Seagate</h3><p>Software Engineer Intern, Singapore</p><p class="dim">Software engineering for manufacturing automation</p></div>
+                    <div class="when"><p>May 2026 to Nov 2026 <strong>Latest</strong></p><div class="track"><i style="left:88.900%;width:9.700%"></i></div></div>
+                </li>
+                <li>
+                    <div><h3>CyberArmy</h3><p>Full-Stack Developer Intern, Bandung, Indonesia</p><p class="dim">Full-stack development and product engineering</p></div>
+                    <div class="when"><p>May 2025 to Aug 2025</p><div class="track"><i style="left:72.200%;width:5.600%"></i></div></div>
+                </li>
+                <li>
+                    <div><h3>Singapore Armed Forces</h3><p>Intelligence Research Assistant, Singapore</p><p class="dim">Research and analysis</p></div>
+                    <div class="when"><p>Jul 2022 to Jul 2024</p><div class="track"><i style="left:25%;width:34.700%"></i></div></div>
+                </li>
+                <li>
+                    <div><h3>Centre for Strategic Infocomm Technologies</h3><p>Software Engineer Intern, Singapore</p><p class="dim">Software engineering in an R&amp;D environment</p></div>
+                    <div class="when"><p>Sep 2021 to Feb 2022</p><div class="track"><i style="left:11.100%;width:8.300%"></i></div></div>
+                </li>
+            </ol>
+            <div class="years" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        </div>
+    </section>
+
+    <section class="band" id="earlier" aria-labelledby="earlier-title">
+        <div class="wrap">
+            <h2 id="earlier-title">Earlier coursework and projects</h2>
+            <p class="sub">A 2021 hackathon entry, and coursework from Temasek Polytechnic.</p>
+            <div class="earlier">
+                <article class="wide" id="vaccine">
+                    <img src="assets/img/vaccine-scheduling.webp" width="960" height="484" loading="lazy" alt="Vaccine scheduling site with a red banner and a Schedule an Appointment button">
+                    <h3><a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021">Vaccine Scheduling</a></h3>
+                    <p>Hackathon 2021, team of three. Patients book, check in and edit appointments, and people aged 65 and above get priority.</p>
+                    <p class="tech">Java (JSP), Oracle SQL</p>
+                </article>
+                <article class="wide" id="stamps">
+                    <img src="assets/img/stamp-catalogue.webp" width="870" height="750" loading="lazy" alt="Stamp Catalogue login page beside a collage of postage stamps">
+                    <h3><a href="https://github.com/ArrickGit/TP_Java_StampCatalogue">Stamp Catalogue</a></h3>
+                    <p>An object-oriented desktop app with registration and login, for adding, viewing and updating a stamp collection saved to a text file.</p>
+                    <p class="tech">Java</p>
+                </article>
+                <article id="concrete">
+                    <div class="panel">
+                        <p>Fit to concrete strength (R²)</p>
+                        <p class="r2"><span>Linear regression</span><b>0.62</b><i style="width:62%"></i></p>
+                        <p class="r2"><span>Neural network</span><b>0.85</b><i class="hot" style="width:85%"></i></p>
+                    </div>
+                    <h3><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">AI/ML Project A</a></h3>
+                    <p>Predicts the strength of concrete from its mix and age. The network was scored on held-out data, the regression on the data it was fitted to.</p>
+                    <p class="tech">Python, scikit-learn, TensorFlow</p>
+                </article>
+                <article id="textgen">
+                    <div class="panel book">
+                        <svg viewBox="0 0 100 125" aria-hidden="true"><use href="#face-book"/></svg>
+                        <p>Prompt used in the notebook: <q>In a land full of mist</q></p>
+                    </div>
+                    <h3><a href="https://github.com/ArrickGit/TP_AIML_ProjectB">AI/ML Project B</a></h3>
+                    <p>Two-layer LSTM networks that generate text a word at a time, trained on War and Peace and Alice in Wonderland.</p>
+                    <p class="tech">Python, TensorFlow</p>
+                </article>
+                <article id="c-project">
+                    <pre class="panel term">Broadband Subscription 2
+
+Please Enter A, B, C or Q:
+A) TotalSubscriptions
+B) Average Subscription
+C) Highest Ratio
+Q) Exit the Menu</pre>
+                    <h3><a href="https://github.com/ArrickGit/TP_C_FinalProject">C Final Project</a></h3>
+                    <p>A menu-driven console program that totals, averages and compares DSL, cable modem and fibre subscriptions.</p>
+                    <p class="tech">C</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="band tint" id="about" aria-labelledby="about-title">
+        <div class="wrap about">
+            <div>
+                <h2 id="about-title">About me</h2>
+                <p>I study Computer Science at the National University of Singapore. Before that I was at Temasek Polytechnic, where most of my earlier coursework comes from.</p>
+            </div>
+            <dl class="tools">
+                <div><dt>Python</dt><dd>Discord bot, agent workflows, AI/ML</dd></div>
+                <div><dt>Java</dt><dd>RecruiterPlus, Stamp Catalogue</dd></div>
+                <div><dt>JavaScript</dt><dd>Marketplace Monitor, this site</dd></div>
+                <div><dt>Luau</dt><dd>Rift Rush</dd></div>
+                <div><dt>C# and C</dt><dd>Unity memory game, C coursework</dd></div>
+                <div><dt>FastAPI, MongoDB</dt><dd>Sneeze Bless Bot</dd></div>
+                <div><dt>SQLite, Docker</dt><dd>Discord bot</dd></div>
+            </dl>
+        </div>
+    </section>
+</main>
+
+<footer class="contact band" id="contact">
+    <div class="wrap">
+        <h2>Get in touch</h2>
+        <p>I'm open to internships and collaborative projects.</p>
+        <p class="mail"><a href="mailto:arrickang2001@gmail.com">arrickang2001@gmail.com</a></p>
+        <p class="actions">
+            <a class="btn" href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a>
+            <a class="btn" href="https://github.com/ArrickGit">GitHub</a>
         </p>
-        <p>This webpage is still a work in progress.</p>
-    </section>
-
-    <!-- My Projects Section -->
-    <section id="projects">
-        <h2>My Projects</h2>
-        <ul>
-            <li>
-                <strong>Custom Memory Card Game</strong>
-                <p>Memory card game that lets you choose custom pictures as your game pieces.</p>
-                <a href="https://github.com/ArrickGit/Custom-Memory-Card-Game" target="_blank" class="blue-link">
-                    Custom Memory Card Game
-                </a>
-            </li>            
-            <li>
-                <strong>Vaccine Scheduling for Hackathon 2021</strong>
-                <p>Developed a mobile/web app for managing COVID-19 vaccine scheduling.</p>
-                <a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021" target="_blank" class="blue-link">
-                    Vaccine Scheduling for Hackathon 2021
-                </a>
-            </li>
-            <li>
-                <strong>Java OOP Stamp Catalogue</strong> 
-                <p>A simple stamp catalogue using Java OOP design created at Temasek Poly.</p>
-                <a href="https://github.com/ArrickGit/TP_Java_StampCatalogue" target="_blank" class="blue-link">
-                    Stamp Catalogue
-                </a>
-            </li>
-        </ul>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>
-            Feel free to reach out to me via <a href="mailto:arrickang2001@gmail.com" class="blue-link">email</a>, 
-            or connect with me on <a href="https://github.com/ArrickGit" target="_blank" class="blue-link">GitHub</a>.
-        </p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2024 Arrick Ang. All rights reserved.</p>
-    </footer>
+        <p class="note">© 2026 Arrick Ang</p>
+    </div>
+</footer>
 
 </body>
 </html>
