@@ -579,7 +579,7 @@
     };
 
     /* ---------- Player ---------- */
-    const player = { x: 60, y: -900, vx: 0, vy: 0, face: 1, jumps: 0, ground: false, sx: 1, sy: 1, step: 0, lean: 0, skid: 0, crouch: 0, spin: 0, turn: 1, air: 1, dust: 0 };
+    const player = { x: 60, y: -900, vx: 0, vy: 0, face: 1, jumps: 0, ground: false, sx: 1, sy: 1, step: 0, lean: 0, skid: 0, crouch: 0, spin: 0, prone: 0, turn: 1, air: 1, dust: 0 };
     let super3 = false; // all 15 kopi: a cape and a third jump
     const lerp = (a, b, k) => a + (b - a) * k;
     // Where the knee goes, given a hip, a foot and two equal bones. Knees point forwards.
@@ -590,9 +590,9 @@
     };
     const limb = (points, color) => { stroke(points, INK, 15); stroke(points, color, 7); };
     const drawPlayer = (t, who = player) => {
-        const { step, lean = 0, skid = 0, crouch = 0, spin = 0, turn = who.face } = who;
+        const { step, lean = 0, skid = 0, crouch = 0, spin = 0, prone = 0, turn = who.face } = who;
         const air = who.air ?? (who.ground ? 0 : 1);
-        const run = clamp(Math.abs(who.vx) / 300, 0, 1) * (1 - skid);
+        const run = clamp(Math.abs(who.vx) / 300, 0, 1) * (1 - skid) * (1 - prone);
         const rising = (clamp(-(who.vy ?? 0) / 700, -1, 1) + 1) / 2; // 1 going up, 0 coming down
         const flap = calm.matches ? 0 : Math.sin(t * 24) * 0.22 * (1 - rising);
         const bob = run ? Math.abs(Math.sin(step)) * 5 * run : calm.matches ? 0 : Math.sin(t * 2.4) * 1.5;
@@ -604,6 +604,7 @@
             let x = side + Math.cos(phase) * 23 * run - side * 0.7 * run, y = -7 - Math.max(0, -Math.sin(phase)) * 16 * run;
             x = lerp(x, i ? 25 : -4, skid); y = lerp(y, -7, skid);
             x = lerp(x, i ? 15 : lerp(-11, -15, rising), air); y = lerp(y, i ? lerp(-5, -22, rising) : lerp(-13, -6, rising), air);
+            x = lerp(x, i ? 7 : -5, prone); y = lerp(y, i ? -1 : -5, prone);
             const hip = [side * 0.7, -29 + drop];
             limb([hip, knee(...hip, x, y, 12.5), [x, y]], C.blue);
             oval(x + 4, y + 3, 11, 6, C.white, 4);
@@ -612,6 +613,7 @@
             let a = Math.cos(step + i * Math.PI) * -0.95 * run + 0.08, bend = 0.25 + 0.95 * run;
             a = lerp(a, i ? -1.2 : 1.5, skid); bend = lerp(bend, 0.3, skid);
             a = lerp(a, (i ? -1 : 1) * (lerp(1.75, 2.5, rising) + flap), air); bend = lerp(bend, i ? -0.3 : 0.3, air);
+            a = lerp(a, i ? 1.75 : 2.1, prone); bend = lerp(bend, 1.15, prone); // propped up on the elbows
             const x = i ? -3 : 5, y = -53 + drop;
             const ex = x + Math.sin(a) * 12, ey = y + Math.cos(a) * 12;
             const hx = ex + Math.sin(a + bend) * 12, hy = ey + Math.cos(a + bend) * 12;
@@ -626,23 +628,23 @@
                 box(-17, -64, 34, 42, C.red, 12, 5);
             });
             arm(1);
-            at(0, drop + (run ? Math.sin(step * 2 - 0.9) * 1.6 * run : 0), () => {
+            at(0, -62 + drop + (run ? Math.sin(step * 2 - 0.9) * 1.6 * run : 0), () => at(-4 * prone, 62 + 4 * prone, () => {
                 disc(2, -84, 25, "#ffcf9f", 5);
                 g.beginPath(); g.moveTo(-23, -78); g.quadraticCurveTo(-30, -114, 4, -112); g.quadraticCurveTo(32, -110, 26, -90); g.quadraticCurveTo(10, -90, 4, -98); g.quadraticCurveTo(-4, -86, -14, -88); g.closePath(); paint("#2a1f2e", 4);
                 const look = air * lerp(3, -3, rising);
                 const blink = !calm.matches && Math.sin(t * 1.3) > 0.985;
                 for (const x of [9, 20]) blink ? stroke([[x - 2, -82], [x + 2, -82]], INK, 3) : oval(x, -82 + look, 3, 4.5, INK, 0);
                 if (air > 0.5 || skid > 0.5) oval(15, -70 + look * 0.5, 4, 4.5, INK, 0); else stroke([[10, -71], [15, -69], [20, -72]], INK, 3);
-            }, { rotate: -lean * 0.5 });
+            }), { rotate: -lean * 0.5 - 1.3 * prone });
         };
         const flip = (Math.abs(turn) < 0.3 ? 0.3 * (Math.sign(turn) || 1) : turn) * who.sx;
-        at(who.x, who.y, () => (spin ? at(0, -50, () => at(0, 50, body), { rotate: spin }) : body()), { rotate: lean * who.face, sx: flip, sy: who.sy });
+        at(who.x, who.y, () => (spin ? at(0, -50, () => at(0, 50, body), { rotate: spin }) : prone > 0.01 ? at(-40 * prone, -17 * prone, body, { rotate: 1.45 * prone }) : body()), { rotate: lean * who.face, sx: flip, sy: who.sy });
     };
 
     const squash = (sx, sy, ease, duration) => { if (!calm.matches) gsap.fromTo(player, { sx, sy }, { sx: 1, sy: 1, duration, ease, overwrite: "auto" }); };
 
     /* ---------- Input ---------- */
-    const held = { left: false, right: false };
+    const held = { left: false, right: false, down: false };
     let started = false;
     let near = null;
     let walkTo = null; // where a click, or the Play button, is sending the player
@@ -652,10 +654,19 @@
         started = true;
         stage.classList.add("started");
     };
+    // Down and jump together: slip through the platform underfoot. The pavement is solid.
+    let dropped = false;
+    const dropThrough = () => {
+        if (player.y > -1) return;
+        dropped = true;
+        for (const side of [-1, 1]) puff(player.x + side * 16, player.y, 7, side * 70);
+        Object.assign(player, { y: player.y + 3, vy: 140, ground: false, jumps: 1 });
+    };
     const jump = () => {
         start();
         if (riding || player.jumps >= (super3 ? 3 : 2)) return;
         walkTo = null;
+        if (held.down && player.ground) { dropThrough(); return; }
         if (player.jumps) {
             for (let i = 0; i < 5; i++) puff(player.x + (i - 2) * 13, player.y, 9 + (i % 2) * 4, (i - 2) * 60);
             if (!calm.matches) gsap.fromTo(player, { spin: -Math.PI * 2 }, { spin: 0, duration: 0.5, ease: "power2.out", overwrite: "auto" });
@@ -665,17 +676,18 @@
         player.ground = false;
         squash(0.72, 1.32, "elastic.out(1, 0.5)", 0.6);
     };
-    const KEYS = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
+    const KEYS = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right", ArrowDown: "down", s: "down", S: "down" };
     const typing = (el) => el?.closest?.("input, select, textarea, dialog, summary, .board");
     addEventListener("keydown", (e) => {
         if (!inPlay || riding || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
         const onControl = e.target.closest?.("a, button");
+        if (KEYS[e.key] === "down" && !started) return; // until someone plays, the down arrow scrolls the page
         if (KEYS[e.key]) { held[KEYS[e.key]] = true; walkTo = null; start(); e.preventDefault(); }
         else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || (e.key === " " && !onControl)) { e.preventDefault(); if (!e.repeat) jump(); }
         else if (e.key === "Enter" && near && !onControl) { e.preventDefault(); goInside(near); }
     });
     addEventListener("keyup", (e) => { if (KEYS[e.key]) held[KEYS[e.key]] = false; });
-    const letGo = () => { held.left = held.right = false; };
+    const letGo = () => { held.left = held.right = held.down = false; };
     addEventListener("blur", letGo);
 
     for (const button of stage.querySelectorAll("[data-hold]")) {
@@ -684,7 +696,7 @@
         for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) button.addEventListener(type, set(false));
         button.addEventListener("contextmenu", (e) => e.preventDefault());
         // Keyboards and screen readers send a click with no pointer
-        button.addEventListener("click", (e) => { if (e.detail === 0) { start(); walkTo = player.x + (button.dataset.hold === "right" ? 420 : -420); } });
+        button.addEventListener("click", (e) => { if (e.detail !== 0) return; start(); if (button.dataset.hold === "down") { walkTo = null; held.down = !held.down; } else { held.down = false; walkTo = player.x + (button.dataset.hold === "right" ? 420 : -420); } });
     }
     document.getElementById("jump").addEventListener("pointerdown", (e) => { e.preventDefault(); jump(); });
     document.getElementById("jump").addEventListener("click", (e) => { if (e.detail === 0) jump(); });
@@ -915,7 +927,7 @@
     const pose = (dir, dt) => {
         const speed = Math.abs(player.vx);
         if (calm.matches) { Object.assign(player, { lean: 0, skid: 0, turn: player.face, air: player.ground ? 0 : 1 }); return; }
-        const skidding = player.ground && speed > 90 && (!dir || dir * player.vx < 0);
+        const skidding = player.ground && !held.down && speed > 90 && (!dir || dir * player.vx < 0);
         player.skid += ((skidding ? 1 : 0) - player.skid) * Math.min(1, dt * (skidding ? 26 : 13));
         const ahead = player.vx * player.face / 520;
         const lean = player.ground ? (skidding ? -0.24 * Math.min(1, speed / 260) : ahead * 0.15) : ahead * 0.1;
@@ -923,16 +935,19 @@
         player.turn += (player.face - player.turn) * Math.min(1, dt * 24);
         player.air += ((player.ground ? 0 : 1) - player.air) * Math.min(1, dt * 22);
         player.dust += dt;
-        if (skidding && player.dust > 0.03) { player.dust = 0; puff(player.x + Math.sign(player.vx) * 20, player.y, 7 + Math.random() * 5, Math.sign(player.vx) * 70); }
+        if ((skidding || (held.down && player.ground && speed > 120)) && player.dust > 0.03) { player.dust = 0; puff(player.x + Math.sign(player.vx) * 20, player.y, 7 + Math.random() * 5, Math.sign(player.vx) * 70); }
     };
     const step = (dt) => {
         let dir = (held.right ? 1 : 0) - (held.left ? 1 : 0);
+        const lying = held.down && player.ground;
+        if (lying) { if (dir) player.face = dir; dir = 0; walkTo = null; }
         if (walkTo !== null) { dir = Math.sign(walkTo - player.x); if (Math.abs(walkTo - player.x) < 24) { walkTo = null; dir = 0; } }
         const want = dir * 520;
         // Shoes grip less when stopping or turning than when setting off, which leaves room for a skid
-        const grip = !player.ground ? 4200 : !dir ? 2500 : dir * player.vx < 0 ? 3300 : 4200;
+        const grip = !player.ground ? 4200 : lying ? 1500 : !dir ? 2500 : dir * player.vx < 0 ? 3300 : 4200;
         player.vx += clamp(want - player.vx, -grip * dt, grip * dt);
         if (dir && (!player.ground || dir * player.vx > -80)) player.face = dir;
+        player.prone += ((lying ? 1 : 0) - player.prone) * (calm.matches ? 1 : Math.min(1, dt * 20));
         pose(dir, dt);
         player.x = clamp(player.x + player.vx * dt, 30, END - 40);
         const stride = Math.floor(player.step / Math.PI);
@@ -1079,6 +1094,7 @@
             tip("Jump again in the air to go higher", lastLetter.x - 60, -PLINTH - nameSize - 150, 330);
             tip("Bouncy!", byId.seagate.x + 190, -330, 260);
             tip("Hello, cat", CAT, -170, 120);
+            if (!dropped && player.ground && player.x > 1150 && player.y < -100) tip("Hold Down and jump to drop", player.x, player.y - 165, 200);
         }
         if (riding) drawBus(t); else { drawPurin(purin.x, purin.y, t, { size: PURIN, walk: purin.walk, step: purin.step }); drawPlayer(t); }
         for (const b of bits) if (b.puff) { const k = b.life / b.full; g.globalAlpha = k * 0.9; disc(b.x, b.y, b.puff * (1.5 - k * 0.8), C.white, 0); g.globalAlpha = 1; } else at(b.x, b.y, () => { g.globalAlpha = clamp(b.life * 3, 0, 1); g.fillStyle = b.color; g.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.66); g.globalAlpha = 1; }, { rotate: b.spin + b.life * 7 });

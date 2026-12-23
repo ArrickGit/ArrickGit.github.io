@@ -18,12 +18,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
     <script>document.documentElement.classList.add("js")</script>
     <script src="assets/js/gsap.min.js" defer></script>
-    <script src="script.js?v=7" defer></script>
-    <script src="popup.js?v=7" defer></script>
-    <script src="town.js?v=7" defer></script>
+    <script src="script.js?v=8" defer></script>
+    <script src="popup.js?v=8" defer></script>
+    <script src="town.js?v=8" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -136,7 +136,7 @@
             <button class="btn play" id="play" type="button">Play</button>
             <a class="btn pale" href="#summary">1-page summary</a>
         </p>
-        <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> to run, <kbd>Space</kbd> to jump, <kbd>Enter</kbd> to go inside</p>
+        <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> to run, <kbd>Space</kbd> to jump, <kbd>↓</kbd> to lie down, <kbd>Enter</kbd> to go inside</p>
         <p class="how touch">Run right to see my work. Tap a building to go inside.</p>
     </div>
     <p class="kopi" id="kopi" role="status">0 of 15 kopi</p>
@@ -147,6 +147,7 @@
     <div class="pad">
         <button type="button" data-hold="left" aria-label="Run left"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12z"/></svg></button>
         <button type="button" data-hold="right" aria-label="Run right"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l14 12-14 12z"/></svg></button>
+        <button type="button" data-hold="down" aria-label="Lie down"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14l12 14 12-14z"/></svg></button>
         <button type="button" id="jump">Jump</button>
     </div>
 </section>

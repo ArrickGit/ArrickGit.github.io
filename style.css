@@ -101,8 +101,10 @@ html:not(.js) :is(#town, .how, canvas[data-place]) { display: none; }
     .updated { display: inline; font-size: inherit; }
     .intro .actions { margin: 0; flex-wrap: nowrap; } .intro .btn { min-height: 2.75rem; font-size: .95rem; white-space: nowrap; }
     .how, .how.touch, .stage:not(.started) .kopi { display: none; }
-    .prompts { bottom: 1rem; inset-inline: 11rem 7rem; }
-    .pad { bottom: .8rem; }
+    .prompts { bottom: 1rem; inset-inline: 13.2rem 6.4rem; }
+    .pad { bottom: .8rem; gap: .5rem; }
+    .pad button { width: 3.6rem; height: 3.6rem; }
+    #jump { width: 4.6rem; height: 4.2rem; }
     #room canvas { height: 8.5rem !important; }
 }
 
