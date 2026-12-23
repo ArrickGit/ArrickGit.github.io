@@ -695,8 +695,8 @@
         button.addEventListener("pointerdown", set(true));
         for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) button.addEventListener(type, set(false));
         button.addEventListener("contextmenu", (e) => e.preventDefault());
-        // Keyboards and screen readers send a click with no pointer
-        button.addEventListener("click", (e) => { if (e.detail !== 0) return; start(); if (button.dataset.hold === "down") { walkTo = null; held.down = !held.down; } else { held.down = false; walkTo = player.x + (button.dataset.hold === "right" ? 420 : -420); } });
+        // Keyboards and screen readers send a click with no pointer. A finger lifting also sends one, which must not count.
+        button.addEventListener("click", (e) => { if (e.detail !== 0 || e.pointerType) return; start(); if (button.dataset.hold === "down") { walkTo = null; held.down = !held.down; } else { held.down = false; walkTo = player.x + (button.dataset.hold === "right" ? 420 : -420); } });
     }
     document.getElementById("jump").addEventListener("pointerdown", (e) => { e.preventDefault(); jump(); });
     document.getElementById("jump").addEventListener("click", (e) => { if (e.detail === 0) jump(); });
