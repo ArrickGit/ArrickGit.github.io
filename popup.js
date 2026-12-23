@@ -20,36 +20,36 @@ const Popup = (() => {
     const open = (dialog, rect) => {
         if (dialog.open && !leaving.has(dialog)) return;
         leaving.delete(dialog);
+        dialog.classList.remove("leaving"); // the backdrop fades in style.css: Firefox can't animate it from here
         if (!dialog.open) dialog.showModal();
         for (const a of dialog.getAnimations()) a.cancel();
         dialog.scrollTop = 0;
         origins.set(dialog, rect);
         dialog.animate([{ transform: squeezed(dialog, rect), opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], { duration: calm.matches ? 150 : 420, easing: calm.matches ? "ease" : SPRING });
-        dialog.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: OUT, pseudoElement: "::backdrop" });
     };
 
     const close = (dialog) => {
         if (!dialog.open || leaving.has(dialog)) return;
         leaving.add(dialog);
+        dialog.classList.add("leaving");
         // Start from wherever the opening animation has got to, so closing early never jumps.
         const now = getComputedStyle(dialog);
         const from = { transform: now.transform, opacity: now.opacity };
         const options = { duration: calm.matches ? 120 : 220, easing: OUT, fill: "forwards" };
         for (const a of dialog.getAnimations()) a.cancel();
-        const fade = dialog.animate([{ opacity: 1 }, { opacity: 0 }], { ...options, pseudoElement: "::backdrop" });
         const shrink = dialog.animate([from, { transform: squeezed(dialog, origins.get(dialog)), opacity: 0 }], options);
         shrink.finished.then(() => {
             if (!leaving.has(dialog)) return;
             dialog.close();
             leaving.delete(dialog);
-            shrink.cancel(); fade.cancel();
+            shrink.cancel();
         }, () => {}); // cancelled because it was opened again
     };
 
     const wire = (dialog) => {
         dialog.addEventListener("cancel", (e) => { if (e.target === dialog) { e.preventDefault(); close(dialog); } });
         dialog.addEventListener("click", (e) => { if (e.target === dialog || e.target.closest("[data-close]")) close(dialog); });
-        dialog.addEventListener("close", () => leaving.delete(dialog));
+        dialog.addEventListener("close", () => { leaving.delete(dialog); dialog.classList.remove("leaving"); });
     };
 
     /* "See a screenshot", "Play it here" and so on. Without JavaScript these are ordinary <details>. */
