@@ -18,12 +18,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
     <script>document.documentElement.classList.add("js")</script>
     <script src="assets/js/gsap.min.js" defer></script>
-    <script src="script.js?v=4" defer></script>
-    <script src="popup.js?v=4" defer></script>
-    <script src="town.js?v=4" defer></script>
+    <script src="script.js?v=5" defer></script>
+    <script src="popup.js?v=5" defer></script>
+    <script src="town.js?v=5" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -155,33 +155,42 @@
     <section id="experience" aria-labelledby="experience-title">
         <canvas class="purin" data-purin="wave" aria-hidden="true"></canvas>
         <h2 id="experience-title">Experience</h2>
-        <p class="sub">I work in Python, Java, JavaScript, Luau and C, with FastAPI, MongoDB, SQLite, Docker and Git.</p>
+        <p class="sub">I mostly work in Python, C#, SQL and JavaScript, with ASP.NET, Flask, Vue.js, PostgreSQL, Oracle and MongoDB.</p>
         <div class="tiles">
             <article class="half tall blue" id="seagate">
                 <canvas data-place="seagate" aria-hidden="true"></canvas>
                 <h3>Seagate</h3>
                 <p class="role">Software Engineer Intern</p>
                 <p>May 2026 to Nov 2026, Singapore</p>
-                <p>My most recent role: software engineering for manufacturing automation.</p>
+                <ul>
+                    <li>Moved 5 production data pipelines from Oracle to Python and PostgreSQL, on tables of up to 23 million rows.</li>
+                    <li>Built an approval workflow for database changes in ASP.NET.</li>
+                    <li>Built a C# web app that turned a 30-minute manual check into a single scan.</li>
+                </ul>
             </article>
             <article class="half side yellow" id="cyberarmy">
                 <canvas data-place="cyberarmy" aria-hidden="true"></canvas>
                 <h3>CyberArmy</h3>
                 <p class="role">Full-Stack Developer Intern</p>
-                <p>May 2025 to Aug 2025, Bandung, Indonesia</p>
+                <p>May 2025 to Aug 2025, Bandung, Indonesia, with NUS Overseas Colleges</p>
+                <ul>
+                    <li>Built the first version of its Proxy Interceptor, a web security testing tool, in Vue.js, Flask, mitmproxy and Electron.</li>
+                    <li>Built a port scanner and a subdomain finder.</li>
+                </ul>
             </article>
             <article class="quarter pink" id="saf">
                 <canvas data-place="saf" aria-hidden="true"></canvas>
                 <h3>Singapore Armed Forces</h3>
                 <p class="role">Intelligence Research Assistant</p>
-                <p>Jul 2022 to Jul 2024, Singapore</p>
+                <p>Jul 2022 to Jul 2024, Digital and Intelligence Service, Singapore</p>
+                <p>Spatial analysis and mapping with ArcGIS and ERDAS.</p>
             </article>
             <article class="quarter orange" id="csit">
                 <canvas data-place="csit" aria-hidden="true"></canvas>
                 <h3>Centre for Strategic Infocomm Technologies</h3>
                 <p class="role">Software Engineer Intern</p>
                 <p>Sep 2021 to Feb 2022, Singapore</p>
-                <p>Software engineering in an R&amp;D environment.</p>
+                <p>Compared Kibana Lens and Tableau for self-service analytics on Elasticsearch.</p>
             </article>
         </div>
     </section>
@@ -349,8 +358,22 @@
     <section id="earlier" aria-labelledby="earlier-title">
         <canvas class="purin" data-purin="sleep" aria-hidden="true"></canvas>
         <h2 id="earlier-title">Earlier coursework and projects</h2>
-        <p class="sub">A hackathon entry, and coursework from my time at Temasek Polytechnic.</p>
+        <p class="sub">Earlier builds, a hackathon entry, and coursework from my time at Temasek Polytechnic.</p>
         <div class="tiles">
+            <article class="half small green" id="waste-guard">
+                <canvas data-place="waste-guard" aria-hidden="true"></canvas>
+                <h3>Smart Waste Disposal Guard</h3>
+                <p>Detects waste around HDB estates with a custom YOLOv3 model running on a Jetson Nano. Funded by the town council and NEA.</p>
+                <p>Detections trigger warning lights, and bin status is sent to an Android app for residents.</p>
+                <p class="tech">Python, YOLOv3, DeepStream, Node.js, MongoDB, RabbitMQ</p>
+            </article>
+            <article class="half small pink" id="reminiscence">
+                <canvas data-place="reminiscence" aria-hidden="true"></canvas>
+                <h3>Intelligent Reminiscence Therapy</h3>
+                <p>Recognises emotions from faces (71% accuracy) and speech (92%) in real time, for use in dementia therapy sessions.</p>
+                <p>Finalist for the Lee Hsien Loong Interactive Digital Media Smart Nation Award.</p>
+                <p class="tech">Python, Librosa, C#, Node.js, MongoDB, RabbitMQ</p>
+            </article>
             <article class="half small blue" id="vaccine">
                 <canvas data-place="vaccine" aria-hidden="true"></canvas>
                 <h3>Vaccine Scheduling</h3>
@@ -422,22 +445,25 @@
             </ul>
             <h3>Education</h3>
             <ul>
-                <li><b>National University of Singapore</b><br>Computer Science</li>
-                <li><b>Temasek Polytechnic</b></li>
+                <li><b>National University of Singapore</b><br>Bachelor of Computing in Computer Science, Aug 2024 to Dec 2027</li>
+                <li><b>Temasek Polytechnic</b><br>Diploma with Merit in Computer Engineering, CSIT Diploma Scholarship, Apr 2019 to Apr 2022</li>
             </ul>
             <h3>Skills</h3>
             <ul>
-                <li><b>Languages</b><br>Python, Java, JavaScript, Luau, C, C#</li>
-                <li><b>Tools</b><br>FastAPI, MongoDB, SQLite, Docker, Git, Unity, TensorFlow, scikit-learn</li>
+                <li><b>Languages</b><br>Python, C#, SQL, JavaScript, Java, Luau, C</li>
+                <li><b>Frameworks</b><br>ASP.NET, Flask, FastAPI, Vue.js, Node.js, Electron, TensorFlow</li>
+                <li><b>Data</b><br>PostgreSQL, Oracle, MongoDB, SQLite, Elasticsearch, Tableau</li>
+                <li><b>Tools</b><br>Git, Linux, Docker, RabbitMQ, Unity</li>
+                <li><b>Spoken</b><br>English, Mandarin, elementary Japanese</li>
             </ul>
         </div>
         <div class="cv-main">
             <h3>Experience</h3>
             <ul class="jobs">
-                <li><h4>Software Engineer Intern, Seagate</h4><p>May 2026 to Nov 2026, Singapore. Manufacturing automation.</p></li>
-                <li><h4>Full-Stack Developer Intern, CyberArmy</h4><p>May 2025 to Aug 2025, Bandung, Indonesia.</p></li>
-                <li><h4>Intelligence Research Assistant, Singapore Armed Forces</h4><p>Jul 2022 to Jul 2024, Singapore.</p></li>
-                <li><h4>Software Engineer Intern, Centre for Strategic Infocomm Technologies</h4><p>Sep 2021 to Feb 2022, Singapore. R&amp;D environment.</p></li>
+                <li><h4>Software Engineer Intern, Seagate</h4><p>May 2026 to Nov 2026, Singapore. Moved 5 production pipelines from Oracle to Python and PostgreSQL, built an ASP.NET approval workflow for database changes, and built a C# web app that turned a 30-minute check into a single scan.</p></li>
+                <li><h4>Full-Stack Developer Intern, CyberArmy</h4><p>May 2025 to Aug 2025, Bandung, Indonesia. Built the first version of its Proxy Interceptor, a web security testing tool, in Vue.js, Flask, mitmproxy and Electron, plus a port scanner and a subdomain finder.</p></li>
+                <li><h4>Intelligence Research Assistant, Singapore Armed Forces</h4><p>Jul 2022 to Jul 2024, Singapore. Spatial analysis and mapping with ArcGIS and ERDAS.</p></li>
+                <li><h4>Software Engineer Intern, Centre for Strategic Infocomm Technologies</h4><p>Sep 2021 to Feb 2022, Singapore. Compared Kibana Lens and Tableau for self-service analytics on Elasticsearch.</p></li>
             </ul>
             <h3>Projects</h3>
             <ul class="two">
@@ -452,6 +478,8 @@
             </ul>
             <h3>Earlier coursework and projects</h3>
             <ul class="two">
+                <li><h4><a href="#waste-guard">Smart Waste Disposal Guard</a></h4><p>Detects waste around HDB estates. Funded by the town council and NEA. <b>YOLOv3, Jetson Nano</b></p></li>
+                <li><h4><a href="#reminiscence">Intelligent Reminiscence Therapy</a></h4><p>Reads emotions for dementia therapy. Smart Nation Award finalist. <b>Python, Librosa, C#</b></p></li>
                 <li><h4><a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021">Vaccine Scheduling</a></h4><p>2021 hackathon entry by a team of three. <b>Java (JSP), Oracle SQL</b></p></li>
                 <li><h4><a href="https://github.com/ArrickGit/TP_Java_StampCatalogue">Stamp Catalogue</a></h4><p>Desktop app for keeping a stamp collection. <b>Java</b></p></li>
                 <li><h4><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">Concrete Strength Predictor</a></h4><p>Neural network with an R² of 0.85 on held-out data. <b>TensorFlow</b></p></li>

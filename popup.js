@@ -89,6 +89,13 @@ const Popup = (() => {
     wire(summary);
     summary.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
     for (const link of document.querySelectorAll('a[href="#summary"]')) link.addEventListener("click", (e) => { e.preventDefault(); showSummary(link.getBoundingClientRect()); });
+    summary.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        e.preventDefault();
+        summary.close();
+        document.getElementById(link.hash.slice(1)).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+    });
     document.getElementById("save-pdf").addEventListener("click", () => print());
     if (location.hash === "#summary") showSummary();
     addEventListener("hashchange", () => { if (location.hash === "#summary") showSummary(); });

@@ -352,38 +352,57 @@
             }),
         },
         {
-            id: "vaccine", name: "Vaccine Scheduling", x: 8820, w: 228, h: 300, ledges: [],
+            id: "waste-guard", name: "Smart Waste Guard", x: 8820, w: 228, h: 300, ledges: [],
+            draw: hawker(C.green, "Smart Waste Guard", (t) => {
+                poly([[-19, -196], [19, -196], [14, -158], [-14, -158]], C.steel, 4);
+                at(-20, -198, () => box(0, -8, 40, 8, C.white, 3, 4), { rotate: -Math.max(0, Math.sin(t * 2)) * 0.4 });
+                // The camera's detection box
+                const k = 1 + Math.sin(t * 4) * 0.05;
+                at(0, -184, () => { for (const x of [-1, 1]) for (const y of [-1, 1]) stroke([[x * 38, y * 20], [x * 38, y * 32], [x * 24, y * 32]], C.yellow, 5); }, { sx: k, sy: k });
+            }),
+        },
+        {
+            id: "reminiscence", name: "Reminiscence Therapy", x: 9050, w: 228, h: 300, ledges: [],
+            draw: hawker(C.pink, "Reminiscence Therapy", (t) => {
+                const glad = Math.sin(t * 1.5) > -0.3;
+                disc(-22, -184, 25, C.yellow, 4); disc(-30, -190, 3.5, INK, 0); disc(-14, -190, 3.5, INK, 0);
+                g.beginPath(); g.moveTo(-33, -176); g.quadraticCurveTo(-22, glad ? -164 : -178, -11, -176); g.lineWidth = 4; g.lineCap = "round"; g.strokeStyle = INK; g.stroke();
+                for (let i = 0; i < 4; i++) { const h = 8 + Math.abs(Math.sin(t * 4 + i * 1.3)) * 32; box(15 + i * 11, -184 - h / 2, 7, h, C.white, 3, 3); }
+            }),
+        },
+        {
+            id: "vaccine", name: "Vaccine Scheduling", x: 9280, w: 228, h: 300, ledges: [],
             draw: hawker(C.red, "Vaccine Scheduling", () => { box(-15, -218, 30, 68, C.white, 4, 4); box(-34, -199, 68, 30, C.white, 4, 4); box(-13, -197, 26, 26, C.white, 0, 0); }),
         },
         {
-            id: "stamps", name: "Stamp Catalogue", x: 9050, w: 228, h: 300, ledges: [],
+            id: "stamps", name: "Stamp Catalogue", x: 9510, w: 228, h: 300, ledges: [],
             draw: hawker(C.green, "Stamp Catalogue", () => {
                 box(-32, -220, 64, 72, C.white, 2, 4); box(-23, -211, 46, 54, "#ffd9a8", 0, 3); disc(9, -194, 8, C.red, 0);
                 poly([[-22, -159], [-6, -184], [6, -170], [12, -176], [22, -159]], C.purple, 0);
             }),
         },
         {
-            id: "concrete", name: "Concrete Strength", x: 9280, w: 228, h: 300, ledges: [],
+            id: "concrete", name: "Concrete Strength", x: 9740, w: 228, h: 300, ledges: [],
             draw: hawker(C.orange, "Concrete Strength", (t) => {
                 at(-6, -186, () => { poly([[-34, -18], [6, -28], [34, -10], [34, 14], [6, 28], [-34, 18]], C.steel, 4); stroke([[-14, -20], [-2, 24]], INK, 5); stroke([[8, -24], [18, 20]], INK, 5); }, { rotate: Math.sin(t) * 0.08 });
             }),
         },
         {
-            id: "textgen", name: "Text Generator", x: 9510, w: 228, h: 300, ledges: [],
+            id: "textgen", name: "Text Generator", x: 9970, w: 228, h: 300, ledges: [],
             draw: hawker(C.blue, "Text Generator", () => {
                 poly([[0, -204], [-48, -216], [-48, -164], [0, -152]], C.white, 4); poly([[0, -204], [48, -216], [48, -164], [0, -152]], C.cream, 4);
                 for (const y of [-198, -185, -172]) { stroke([[-38, y - 4], [-10, y + 3]], C.purple, 4); stroke([[38, y - 4], [10, y + 3]], C.red, 4); }
             }),
         },
         {
-            id: "c-project", name: "Broadband in C", x: 9740, w: 228, h: 300, ledges: [],
+            id: "c-project", name: "Broadband in C", x: 10200, w: 228, h: 300, ledges: [],
             draw: hawker(C.yellow, "Broadband in C", (t) => {
                 box(-46, -220, 92, 70, C.night, 8, 4); write("C", -10, -184, 42, C.white);
                 if (Math.sin(t * 5) > 0) box(16, -172, 16, 7, "#7dffb0", 0, 0);
             }),
         },
         {
-            id: "contact-card", name: "the station", x: 10420, w: 700, h: 480,
+            id: "contact-card", name: "the station", x: 10880, w: 700, h: 480,
             ledges: [[0, -214, 700], [0, -420, 640]],
             draw(t) {
                 for (const x of [-290, 290]) box(x - 22, -200, 44, 200, C.steel);
@@ -406,7 +425,7 @@
         },
     ];
     const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
-    const END = 10870;
+    const END = 11330;
 
     /* ---------- Street furniture ---------- */
     const tree = (x, s) => at(x, 0, () => {
@@ -428,18 +447,18 @@
     const bench = (x) => { box(x - 60, -44, 120, 12, C.orange, 4, 4); for (const s of [-44, 44]) stroke([[x + s, -32], [x + s, 0]], INK, 8); };
     const FURNITURE = [
         [1060, () => roadSign(1060, "Experience")], [3930, () => roadSign(3930, "Projects")], [8420, () => roadSign(8420, "Earlier work")],
-        ...[3180, 4725, 6020, 6630, 7420, 9990].map((x, i) => [x, () => tree(x, 0.95 + (i % 3) * 0.14)]),
+        ...[3180, 4725, 6020, 6630, 7420, 10450].map((x, i) => [x, () => tree(x, 0.95 + (i % 3) * 0.14)]),
         ...[1830, 2520, 3750, 5450, 7310, 8240, 8630].map((x) => [x, () => lamp(x)]),
         ...[4090].map((x) => [x, () => bench(x)]),
     ];
     // Hawker centre roof
     const hawkerRoof = () => {
-        for (const x of [8686, 9874]) box(x - 10, -290, 20, 290, C.white, 0, 4);
-        poly([[8640, -270], [8710, -340], [9850, -340], [9920, -270]], C.red);
-        g.fillStyle = "rgba(29,18,80,.16)"; g.fillRect(8650, -286, 1260, 14);
-        for (let x = 8750; x < 9850; x += 90) stroke([[x, -336], [x - 12, -290]], "rgba(29,18,80,.35)", 4);
+        for (const x of [8686, 10334]) box(x - 10, -290, 20, 290, C.white, 0, 4);
+        poly([[8640, -270], [8710, -340], [10310, -340], [10380, -270]], C.red);
+        g.fillStyle = "rgba(29,18,80,.16)"; g.fillRect(8650, -286, 1720, 14);
+        for (let x = 8750; x < 10310; x += 90) stroke([[x, -336], [x - 12, -290]], "rgba(29,18,80,.35)", 4);
     };
-    const solidLedges = [{ x: 9280, y: -340, w: 1140 }, { x: 4090, y: -44, w: 120 }, 
+    const solidLedges = [{ x: 9510, y: -340, w: 1600 }, { x: 4090, y: -44, w: 120 }, 
         { x: 1060, y: -246, w: 260 }, { x: 3930, y: -246, w: 260 }, { x: 8420, y: -246, w: 260 }];
 
     /* ---------- The name, built from letters you can stand on ---------- */
@@ -478,7 +497,7 @@
 
     /* ---------- Things to find ---------- */
     // The first is a gift by the name. The rest need a roof, an awning bounce or both.
-    const cups = [[0, 0], [1380, -560], [2220, -640], [2710, -600], [3400, -580], [4380, -370], [4880, -420], [5070, -640], [5720, -700], [6320, -560], [6950, -740], [7850, -620], [9000, -590], [9500, -590], [10420, -690]]
+    const cups = [[0, 0], [1380, -560], [2220, -640], [2710, -600], [3400, -580], [4380, -370], [4880, -420], [5070, -640], [5720, -700], [6320, -560], [6950, -740], [7850, -620], [9100, -590], [9900, -590], [10880, -690]]
         .map(([x, y]) => ({ x, y, got: false, s: 1 }));
     const drawCup = (c, t) => at(c.x, c.y + (calm.matches ? 0 : Math.sin(t * 3 + c.x) * 5), () => {
         // Kopi to go: a plastic bag with a straw and a loop to carry it by
@@ -489,7 +508,7 @@
         poly([[-14, -20], [14, -20], [21, 18], [-21, 18]], null, 5);
     }, { sx: c.s, sy: c.s });
 
-    const birds = [1230, 2000, 4180, 5520, 6740, 8260, 10060].flatMap((x) => [0, 34, 74].map((d, i) => ({ home: x + d, x: x + d, y: 0, vx: 0, vy: 0, away: false, i })));
+    const birds = [1230, 2000, 4180, 5520, 6740, 8260, 10520].flatMap((x) => [0, 34, 74].map((d, i) => ({ home: x + d, x: x + d, y: 0, vx: 0, vy: 0, away: false, i })));
     const drawBird = (b, t) => at(b.x, b.y, () => {
         const flap = b.away ? Math.sin(t * 28 + b.i) : 0;
         const peck = !b.away && Math.sin(t * 2 + b.i * 2) > 0.5 ? 0.5 : 0;
@@ -969,7 +988,7 @@
 
         const seen = (x, w) => x + w > camX && x - w < camX + viewW;
         for (const [x, item] of FURNITURE) if (seen(x, 220)) item();
-        if (seen(9280, 700)) hawkerRoof();
+        if (seen(9510, 930)) hawkerRoof();
         if (seen(500, 700)) drawName();
         for (const p of PLACES) if (seen(p.x, p.w / 2 + 160)) at(p.x, 0, () => p.draw(calm.matches ? 5 : t), { sx: p.sx ?? 1, sy: p.sy ?? 1 });
         if (seen(CAT, 100)) drawCat(calm.matches ? 0 : t);

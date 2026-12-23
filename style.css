@@ -272,11 +272,11 @@ html:not(.js) #summary .actions { display: none; }
     main, footer { padding: 10mm; }
     /* With the summary open, print just that, on one page */
     html:has(#summary[open]) body > :not(#summary) { display: none !important; }
-    #summary[open] { position: absolute; inset: 0; width: 210mm; height: 296mm; max-width: none; max-height: none; margin: 0; border-radius: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; font-size: 10.4pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #summary[open] { position: absolute; inset: 0; width: 210mm; height: 296mm; max-width: none; max-height: none; margin: 0; border-radius: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; font-size: 9.6pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #summary .actions { display: none; }
     #summary::backdrop { display: none; }
     #summary .cv-top { position: static; }
     #summary .cv { grid-template-columns: 62mm minmax(0, 1fr); }
-    #summary .cv ul { gap: 3.4mm 6mm; align-content: start; }
+    #summary .cv ul { gap: 2.1mm 6mm; align-content: start; }
     #summary .two, #summary .jobs { grid-template-columns: 1fr 1fr; }
 }
