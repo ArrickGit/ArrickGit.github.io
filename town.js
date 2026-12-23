@@ -579,29 +579,67 @@
     };
 
     /* ---------- Player ---------- */
-    const player = { x: 60, y: -900, vx: 0, vy: 0, face: 1, jumps: 0, ground: false, sx: 1, sy: 1, step: 0 };
+    const player = { x: 60, y: -900, vx: 0, vy: 0, face: 1, jumps: 0, ground: false, sx: 1, sy: 1, step: 0, lean: 0, skid: 0, crouch: 0, spin: 0, turn: 1, air: 1, dust: 0 };
     let super3 = false; // all 15 kopi: a cape and a third jump
-    const drawPlayer = (t, who = player) => at(who.x, who.y, () => {
-        const run = who.ground ? clamp(Math.abs(who.vx) / 300, 0, 1) : 0;
-        const s = Math.sin(who.step);
-        const legs = who.ground ? [s * 17 * run, -s * 17 * run] : [13, -11];
-        const bob = run ? Math.abs(Math.cos(who.step)) * 4 : calm.matches ? 0 : Math.sin(t * 2.4) * 1.5;
-        for (const [i, dx] of legs.entries()) { const lift = who.ground ? Math.max(0, (i ? -1 : 1) * Math.cos(who.step)) * 9 * run : 6; stroke([[i ? 7 : -7, -26], [dx + (i ? 6 : -6), -5 - lift]], INK, 15); stroke([[i ? 7 : -7, -26], [dx + (i ? 6 : -6), -7 - lift]], C.blue, 7); oval(dx + (i ? 9 : -3), -4 - lift, 11, 6, C.white, 4); }
-        at(0, -bob, () => {
-            if (super3) poly([[-10, -60], [8, -60], [-26 - Math.min(26, Math.abs(who.vx) / 14), -14 + Math.sin(t * 9) * 5], [-34, -22]], C.yellow, 4); // the kopi cape
-            else box(-26, -60, 15, 32, C.yellow, 7, 4); // backpack
-            box(-17, -64, 34, 42, C.red, 12, 5);
-            const arm = who.ground ? s * 12 * run : -20;
-            stroke([[0, -52], [6 + arm, who.ground ? -32 : -66]], INK, 14); stroke([[0, -52], [6 + arm, who.ground ? -32 : -66]], C.red, 6);
-            disc(2, -84, 25, "#ffcf9f", 5);
-            g.beginPath(); g.moveTo(-23, -78); g.quadraticCurveTo(-30, -114, 4, -112); g.quadraticCurveTo(32, -110, 26, -90); g.quadraticCurveTo(10, -90, 4, -98); g.quadraticCurveTo(-4, -86, -14, -88); g.closePath(); paint("#2a1f2e", 4);
-            const blink = !calm.matches && Math.sin(t * 1.3) > 0.985;
-            for (const x of [9, 20]) blink ? stroke([[x - 2, -82], [x + 2, -82]], INK, 3) : oval(x, -82, 3, 4.5, INK, 0);
-            stroke([[10, -71], [15, -69], [20, -72]], INK, 3);
-        });
-    }, { sx: who.face * who.sx, sy: who.sy });
+    const lerp = (a, b, k) => a + (b - a) * k;
+    // Where the knee goes, given a hip, a foot and two equal bones. Knees point forwards.
+    const knee = (hx, hy, fx, fy, bone) => {
+        const reach = Math.min(Math.hypot(fx - hx, fy - hy), bone * 2 - 0.5);
+        const angle = Math.atan2(fy - hy, fx - hx) - Math.acos(reach / (bone * 2));
+        return [hx + Math.cos(angle) * bone, hy + Math.sin(angle) * bone];
+    };
+    const limb = (points, color) => { stroke(points, INK, 15); stroke(points, color, 7); };
+    const drawPlayer = (t, who = player) => {
+        const { step, lean = 0, skid = 0, crouch = 0, spin = 0, turn = who.face } = who;
+        const air = who.air ?? (who.ground ? 0 : 1);
+        const run = clamp(Math.abs(who.vx) / 300, 0, 1) * (1 - skid);
+        const rising = (clamp(-(who.vy ?? 0) / 700, -1, 1) + 1) / 2; // 1 going up, 0 coming down
+        const flap = calm.matches ? 0 : Math.sin(t * 24) * 0.22 * (1 - rising);
+        const bob = run ? Math.abs(Math.sin(step)) * 5 * run : calm.matches ? 0 : Math.sin(t * 2.4) * 1.5;
+        const drop = (crouch * 11 + skid * 6) * (1 - air) - bob * (1 - air);
+        const leg = (i) => {
+            const phase = step + i * Math.PI;
+            const side = i ? 6 : -6;
+            // On the ground a foot travels back; in the air it swings forward and up
+            let x = side + Math.cos(phase) * 23 * run - side * 0.7 * run, y = -7 - Math.max(0, -Math.sin(phase)) * 16 * run;
+            x = lerp(x, i ? 25 : -4, skid); y = lerp(y, -7, skid);
+            x = lerp(x, i ? 15 : lerp(-11, -15, rising), air); y = lerp(y, i ? lerp(-5, -22, rising) : lerp(-13, -6, rising), air);
+            const hip = [side * 0.7, -29 + drop];
+            limb([hip, knee(...hip, x, y, 12.5), [x, y]], C.blue);
+            oval(x + 4, y + 3, 11, 6, C.white, 4);
+        };
+        const arm = (i) => {
+            let a = Math.cos(step + i * Math.PI) * -0.95 * run + 0.08, bend = 0.25 + 0.95 * run;
+            a = lerp(a, i ? -1.2 : 1.5, skid); bend = lerp(bend, 0.3, skid);
+            a = lerp(a, (i ? -1 : 1) * (lerp(1.75, 2.5, rising) + flap), air); bend = lerp(bend, i ? -0.3 : 0.3, air);
+            const x = i ? -3 : 5, y = -53 + drop;
+            const ex = x + Math.sin(a) * 12, ey = y + Math.cos(a) * 12;
+            const hx = ex + Math.sin(a + bend) * 12, hy = ey + Math.cos(a + bend) * 12;
+            stroke([[x, y], [ex, ey], [hx, hy]], INK, 14); stroke([[x, y], [ex, ey], [hx, hy]], i ? C.red : "#c9332f", 6);
+            disc(hx, hy, 5, "#ffcf9f", 3.5);
+        };
+        const body = () => {
+            arm(0); leg(0); leg(1);
+            at(0, drop, () => {
+                if (super3) poly([[-10, -60], [8, -60], [-26 - Math.min(26, Math.abs(who.vx) / 14), -14 + Math.sin(t * 9) * 5], [-34, -22]], C.yellow, 4); // the kopi cape
+                else at(-18, -58, () => box(-8, -2, 15, 32, C.yellow, 7, 4), { rotate: run * Math.sin(step * 2) * 0.09 + air * 0.2 }); // backpack
+                box(-17, -64, 34, 42, C.red, 12, 5);
+            });
+            arm(1);
+            at(0, drop + (run ? Math.sin(step * 2 - 0.9) * 1.6 * run : 0), () => {
+                disc(2, -84, 25, "#ffcf9f", 5);
+                g.beginPath(); g.moveTo(-23, -78); g.quadraticCurveTo(-30, -114, 4, -112); g.quadraticCurveTo(32, -110, 26, -90); g.quadraticCurveTo(10, -90, 4, -98); g.quadraticCurveTo(-4, -86, -14, -88); g.closePath(); paint("#2a1f2e", 4);
+                const look = air * lerp(3, -3, rising);
+                const blink = !calm.matches && Math.sin(t * 1.3) > 0.985;
+                for (const x of [9, 20]) blink ? stroke([[x - 2, -82], [x + 2, -82]], INK, 3) : oval(x, -82 + look, 3, 4.5, INK, 0);
+                if (air > 0.5 || skid > 0.5) oval(15, -70 + look * 0.5, 4, 4.5, INK, 0); else stroke([[10, -71], [15, -69], [20, -72]], INK, 3);
+            }, { rotate: -lean * 0.5 });
+        };
+        const flip = (Math.abs(turn) < 0.3 ? 0.3 * (Math.sign(turn) || 1) : turn) * who.sx;
+        at(who.x, who.y, () => (spin ? at(0, -50, () => at(0, 50, body), { rotate: spin }) : body()), { rotate: lean * who.face, sx: flip, sy: who.sy });
+    };
 
-    const squash = (sx, sy, ease, duration) => { if (!calm.matches) gsap.fromTo(player, { sx, sy }, { sx: 1, sy: 1, duration, ease, overwrite: true }); };
+    const squash = (sx, sy, ease, duration) => { if (!calm.matches) gsap.fromTo(player, { sx, sy }, { sx: 1, sy: 1, duration, ease, overwrite: "auto" }); };
 
     /* ---------- Input ---------- */
     const held = { left: false, right: false };
@@ -618,7 +656,10 @@
         start();
         if (riding || player.jumps >= (super3 ? 3 : 2)) return;
         walkTo = null;
-        if (player.jumps) burst(player.x, player.y, 7, ["#ffffff"], 170);
+        if (player.jumps) {
+            for (let i = 0; i < 5; i++) puff(player.x + (i - 2) * 13, player.y, 9 + (i % 2) * 4, (i - 2) * 60);
+            if (!calm.matches) gsap.fromTo(player, { spin: -Math.PI * 2 }, { spin: 0, duration: 0.5, ease: "power2.out", overwrite: "auto" });
+        } else puff(player.x - player.face * 10, player.y, 10, -player.face * 60);
         player.vy = player.jumps ? -900 : -1000;
         player.jumps++;
         player.ground = false;
@@ -683,6 +724,8 @@
         panel.scrollTop = 0;
         size3(visit.canvas); drawRoom(performance.now() / 1000);
     };
+    const DOORS = { seagate: 190, cyberarmy: 20, saf: 90, csit: -90, recruiterplus: 100, "memory-game": -20 }; // how far each door is from the middle
+    const zoom = { k: 1, x: 0, y: 0 };
     let entering = false;
     const goInside = (place) => {
         if (entering || riding || panel.open) return;
@@ -691,20 +734,34 @@
         walkTo = null;
         player.vx = 0;
         const box = canvas.getBoundingClientRect();
+        const doorX = place.x + (DOORS[place.id] ?? 0);
+        zoom.x = (doorX - camX) * scale; zoom.y = (groundY + camY - 62) * scale;
         const open = () => {
             entering = false;
-            const w = 90 * scale;
-            show(place.id, new DOMRect(box.left + (place.x - camX) * scale - w / 2, box.top + (groundY + camY - 60) * scale - w / 2, w, w));
+            const w = 74 * scale * zoom.k;
+            show(place.id, new DOMRect(box.left + zoom.x - w / 2, box.top + zoom.y - w / 2, w, w));
         };
         if (calm.matches) { open(); return; }
-        // The building gulps, then its room pops out of the door
-        gsap.timeline({ onComplete: () => gsap.set(player, { sx: 1, sy: 1 }) })
-            .fromTo(place, { sx: 1.07, sy: 0.9 }, { sx: 1, sy: 1, duration: 0.7, ease: "elastic.out(1.1, 0.35)" }, 0)
-            .to(player, Math.abs(player.x - place.x) < place.w / 2 ? { sx: 0.2, sy: 1.2, duration: 0.14, ease: "power2.out", overwrite: true } : { duration: 0.14 }, 0)
-            .call(open, null, 0.14);
+        // Run to the door while the camera pushes in on it, then the room grows out of the doorway
+        const gap = doorX - player.x;
+        const walks = Math.abs(gap) < 480 && player.y > -60;
+        const tl = gsap.timeline({ onComplete: () => Object.assign(player, { vx: 0, sx: 1, sy: 1 }) });
+        if (walks) {
+            if (Math.abs(gap) > 12) player.face = player.turn = Math.sign(gap);
+            Object.assign(player, { y: 0, vy: 0, vx: Math.abs(gap) > 12 ? 300 * player.face : 0, ground: true, air: 0, skid: 0, spin: 0 });
+            tl.to(player, { x: doorX, step: `+=${Math.abs(gap) / 26}`, duration: 0.28, ease: "power1.inOut", overwrite: "auto" }, 0)
+                .to(player, { sx: 0.55, sy: 0.55, duration: 0.14, ease: "power2.in" }, 0.2);
+        }
+        tl.to(zoom, { k: 2.3, duration: 0.55, ease: "power2.inOut", overwrite: true }, 0)
+            .fromTo(place, { sx: 1.03, sy: 0.96 }, { sx: 1, sy: 1, duration: 0.6, ease: "elastic.out(1.1, 0.4)" }, 0.28)
+            .call(open, null, 0.34);
     };
     Popup.wire(panel);
-    panel.addEventListener("close", () => { const back = home?.article; putBack(); if (back) drawPictures(); canvas.focus({ preventScroll: true }); });
+    panel.addEventListener("close", () => { const back = home?.article; putBack(); if (back) drawPictures(); canvas.focus({ preventScroll: true });
+        if (calm.matches) { zoom.k = 1; return; }
+        gsap.to(zoom, { k: 1, duration: 0.55, ease: "power3.out", overwrite: true });
+        gsap.fromTo(player, { sx: 0.6, sy: 0.6 }, { sx: 1, sy: 1, duration: 0.5, ease: "back.out(2.2)", overwrite: "auto" });
+    });
     panel.addEventListener("click", (e) => {
         const link = e.target.closest('a[href^="#"]');
         if (link) { e.preventDefault(); show(link.hash.slice(1)); }
@@ -739,6 +796,7 @@
         if (calm.matches) return;
         for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2; const v = speed * (0.4 + Math.random()); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - speed * 0.6, spin: Math.random() * 9, size: 6 + Math.random() * 9, life: 0.5 + speed / 700 + Math.random() * 0.5, color: colors[i % colors.length] }); }
     };
+    const puff = (x, y, r, vx = 0) => { if (!calm.matches) bits.push({ puff: r, x, y: y - 4, vx, vy: -24, life: 0.38, full: 0.38 }); };
     const PARTY = [C.red, C.yellow, C.pink, C.green, C.blue, C.white];
 
     /* ---------- Rooms ---------- */
@@ -853,14 +911,33 @@
         ];
     };
 
+    // How the body follows the movement: leaning into a run, back into a skid, and turning round
+    const pose = (dir, dt) => {
+        const speed = Math.abs(player.vx);
+        if (calm.matches) { Object.assign(player, { lean: 0, skid: 0, turn: player.face, air: player.ground ? 0 : 1 }); return; }
+        const skidding = player.ground && speed > 90 && (!dir || dir * player.vx < 0);
+        player.skid += ((skidding ? 1 : 0) - player.skid) * Math.min(1, dt * (skidding ? 26 : 13));
+        const ahead = player.vx * player.face / 520;
+        const lean = player.ground ? (skidding ? -0.24 * Math.min(1, speed / 260) : ahead * 0.15) : ahead * 0.1;
+        player.lean += (lean - player.lean) * Math.min(1, dt * 15);
+        player.turn += (player.face - player.turn) * Math.min(1, dt * 24);
+        player.air += ((player.ground ? 0 : 1) - player.air) * Math.min(1, dt * 22);
+        player.dust += dt;
+        if (skidding && player.dust > 0.03) { player.dust = 0; puff(player.x + Math.sign(player.vx) * 20, player.y, 7 + Math.random() * 5, Math.sign(player.vx) * 70); }
+    };
     const step = (dt) => {
         let dir = (held.right ? 1 : 0) - (held.left ? 1 : 0);
         if (walkTo !== null) { dir = Math.sign(walkTo - player.x); if (Math.abs(walkTo - player.x) < 24) { walkTo = null; dir = 0; } }
         const want = dir * 520;
-        player.vx += clamp(want - player.vx, -4200 * dt, 4200 * dt);
-        if (dir) player.face = dir;
+        // Shoes grip less when stopping or turning than when setting off, which leaves room for a skid
+        const grip = !player.ground ? 4200 : !dir ? 2500 : dir * player.vx < 0 ? 3300 : 4200;
+        player.vx += clamp(want - player.vx, -grip * dt, grip * dt);
+        if (dir && (!player.ground || dir * player.vx > -80)) player.face = dir;
+        pose(dir, dt);
         player.x = clamp(player.x + player.vx * dt, 30, END - 40);
+        const stride = Math.floor(player.step / Math.PI);
         player.step += Math.abs(player.vx) * dt / 26;
+        if (player.ground && Math.abs(player.vx) > 440 && Math.floor(player.step / Math.PI) !== stride) puff(player.x - player.face * 16, player.y, 5, -player.face * 40);
 
         movePurin(dt);
 
@@ -878,10 +955,12 @@
                 player.vy = 0;
                 player.jumps = 0;
                 player.ground = true;
+                if (player.spin) { gsap.killTweensOf(player, "spin"); player.spin = 0; }
                 if (floor.bounce) { player.vy = -1160; player.jumps = 1; player.ground = false; squash(0.8, 1.25, "elastic.out(1, 0.4)", 0.7); }
                 else if (wasAir && hit > 250) {
                     squash(1.3, 0.7, "elastic.out(1, 0.45)", 0.6);
-                    burst(player.x, player.y, 5, ["#ffffff"], 90);
+                    for (const side of [-1, 1]) { puff(player.x + side * 14, player.y, 9, side * 130); puff(player.x + side * 8, player.y, 6, side * 60); }
+                    if (!calm.matches) gsap.fromTo(player, { crouch: Math.min(1, hit / 1000) }, { crouch: 0, duration: 0.38, ease: "power2.out", overwrite: "auto" });
                     if (floor.letter && !calm.matches) gsap.fromTo(floor.letter, { sy: 0.78 }, { sy: 1, duration: 0.9, ease: "elastic.out(1.2, 0.3)", overwrite: true });
                 }
             }
@@ -897,7 +976,7 @@
             if (n === cups.length) { super3 = true; burst(player.x, player.y - 80, 170, PARTY, 720); }
             if (!calm.matches) gsap.fromTo(kopi, { scale: 1.35 }, { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.4)", overwrite: true });
         }
-        for (const b of bits) { b.vy += 900 * dt; b.vx *= 1 - 1.5 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; }
+        for (const b of bits) { if (!b.puff) b.vy += 900 * dt; b.vx *= 1 - 1.5 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; }
         bits = bits.filter((b) => b.life > 0);
         for (const b of birds) {
             if (!b.away && Math.abs(b.x - player.x) < 130 && player.y > -200) { b.away = true; b.vx = Math.sign(b.x - player.x || 1) * (180 + b.i * 60); b.vy = -330 - b.i * 50; }
@@ -1002,7 +1081,7 @@
             tip("Hello, cat", CAT, -170, 120);
         }
         if (riding) drawBus(t); else { drawPurin(purin.x, purin.y, t, { size: PURIN, walk: purin.walk, step: purin.step }); drawPlayer(t); }
-        for (const b of bits) at(b.x, b.y, () => { g.globalAlpha = clamp(b.life * 3, 0, 1); g.fillStyle = b.color; g.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.66); g.globalAlpha = 1; }, { rotate: b.spin + b.life * 7 });
+        for (const b of bits) if (b.puff) { const k = b.life / b.full; g.globalAlpha = k * 0.9; disc(b.x, b.y, b.puff * (1.5 - k * 0.8), C.white, 0); g.globalAlpha = 1; } else at(b.x, b.y, () => { g.globalAlpha = clamp(b.life * 3, 0, 1); g.fillStyle = b.color; g.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.66); g.globalAlpha = 1; }, { rotate: b.spin + b.life * 7 });
         g.restore();
     };
 
@@ -1014,12 +1093,16 @@
         const dt = Math.min(0.05, (now - last) / 1000 || 0);
         last = now;
         if (document.hidden) return;
-        if (panel.open) { if (visit && !calm.matches && !pop.open) drawRoom(now / 1000); return; }
+        if (panel.open) {
+            if (visit && !calm.matches && !pop.open) drawRoom(now / 1000);
+            if (!resized && !gsap.isTweening(zoom)) return; // the street holds still behind a room
+        }
         if (alive && !calm.matches) drawPicture(alive, now / 1000);
         if (!calm.matches && !pop.open) for (const pet of pets) if (pet.seen) drawPet(pet, now / 1000);
-        if (!visible || pop.open) return;
+        if (!visible || (pop.open && !resized)) return;
+        resized = false;
         left += dt;
-        while (left >= 1 / 120) { if (!entering && !riding) step(1 / 120); left -= 1 / 120; }
+        while (left >= 1 / 120) { if (!entering && !riding && !panel.open) step(1 / 120); left -= 1 / 120; }
         const targetX = clamp(player.x - viewW * (viewW < 800 ? 0.4 : 0.36), 0, END - viewW);
         const targetY = Math.max(0, -player.y - (groundY - 190));
         const ease = calm.matches || riding ? 1 : 1 - Math.exp(-dt * 7);
@@ -1027,11 +1110,12 @@
         camY += (started ? targetY - camY : 0) * ease;
         findNear();
         stage.classList.toggle("away", camX > 260);
-        g.setTransform(scale * ratio, 0, 0, scale * ratio, 0, 0);
+        g.setTransform(scale * ratio * zoom.k, 0, 0, scale * ratio * zoom.k, zoom.x * (1 - zoom.k) * ratio, zoom.y * (1 - zoom.k) * ratio);
         draw(calm.matches ? 5 : now / 1000);
     };
 
     let ratio = 1;
+    let resized = false; // resizing a canvas wipes it, so it needs one more frame even when paused
     const size = () => {
         const { width, height } = stage.getBoundingClientRect();
         if (!width || !height) return;
@@ -1042,19 +1126,27 @@
         viewW = width / scale; viewH = height / scale;
         groundY = viewH - (height < 420 ? 96 / scale : matchMedia("(pointer: coarse)").matches || width <= 640 ? 186 / scale : 104);
         layName(); buildLedges();
+        resized = true;
     };
 
     /* ---------- The same buildings, drawn as pictures for the page below ---------- */
+    const fit = (c, w, h) => {
+        const W = Math.round(w * ratio), H = Math.round(h * ratio);
+        if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+        else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); }
+    };
+    const risen = new Map(); // how far each picture's building has come up out of the ground
     const drawPicture = (picture, t = 5) => {
         const place = byId[picture.dataset.place];
-        const { width, height } = picture.getBoundingClientRect();
+        const width = picture.offsetWidth, height = picture.offsetHeight;
         if (!width) return;
-        picture.width = width * ratio; picture.height = height * ratio;
         const main = [g, dusk];
         g = picture.getContext("2d"); dusk = 0;
+        fit(picture, width, height);
         const s = Math.min(height / (place.h + 60), width / ((place.view ?? place.w) + 60));
         g.setTransform(s * ratio, 0, 0, s * ratio, width * ratio / 2, (height - 5 * s) * ratio);
-        place.draw(t);
+        const up = risen.get(picture) ?? 1;
+        if (up > 0.01) at(0, 0, () => place.draw(t), { sx: 1 + (1 - up) * 0.25, sy: up }); // thin and tall as it shoots up, squat as it settles
         g.fillStyle = INK; g.fillRect(-4000, -3, 8000, 9);
         [g, dusk] = main;
     };
@@ -1068,8 +1160,8 @@
     const drawPet = ({ el }, t = 5) => {
         const { offsetWidth: w, offsetHeight: h } = el;
         if (!w) return;
-        el.width = w * ratio; el.height = h * ratio;
         const main = g; g = el.getContext("2d");
+        fit(el, w, h);
         const s = h / 150;
         g.setTransform(s * ratio, 0, 0, s * ratio, w * ratio / 2, (h - 4 * s) * ratio);
         drawPurin(el.dataset.purin === "sleep" ? 4 : 0, 0, t, { pose: el.dataset.purin, size: el.dataset.purin === "sleep" ? 0.9 : 1 });
@@ -1083,6 +1175,20 @@
             if (!calm.matches) gsap.timeline().set(pet.el, { transformOrigin: "50% 100%" }).to(pet.el, { scaleX: 1.15, scaleY: 0.8, duration: 0.09, ease: "power2.out" }).to(pet.el, { y: -46, scaleX: 0.92, scaleY: 1.1, duration: 0.2, ease: "power2.out" }).to(pet.el, { y: 0, duration: 0.18, ease: "power2.in" }).fromTo(pet.el, { scaleX: 1.2, scaleY: 0.78 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1.1, 0.4)", immediateRender: false });
             else drawPet(pet);
         });
+    }
+
+    // The first time a building scrolls into view it springs up out of the ground
+    if (!calm.matches) {
+        const rise = new IntersectionObserver((entries) => {
+            const fresh = entries.filter((e) => e.isIntersecting && risen.get(e.target) === 0);
+            fresh.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach(({ target }, i) => {
+                rise.unobserve(target);
+                const state = { up: 0.001 };
+                risen.set(target, state.up);
+                gsap.to(state, { up: 1, duration: 1, delay: i * 0.09, ease: "elastic.out(1, 0.55)", onUpdate: () => { risen.set(target, state.up); if (target !== visit?.canvas) drawPicture(target); } });
+            });
+        }, { threshold: 0.25 });
+        for (const picture of document.querySelectorAll("canvas[data-place]")) { risen.set(picture, 0); rise.observe(picture); }
     }
 
     // Point at a block and its building comes to life
