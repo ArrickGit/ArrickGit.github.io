@@ -71,7 +71,12 @@ const $ = (id) => document.getElementById(id);
         return el;
     };
 
+    // The board is one tab stop; arrow keys move inside it.
+    const stopAt = (button) => { for (const b of board.children) b.tabIndex = b === button ? 0 : -1; };
+    board.addEventListener("focusin", (event) => stopAt(event.target));
+
     const draw = (order, up) => {
+        const focused = [...board.children].indexOf(document.activeElement);
         board.classList.toggle("own", own);
         board.replaceChildren(...order.map((index) => {
             const button = document.createElement("button");
@@ -93,6 +98,8 @@ const $ = (id) => document.getElementById(id);
             return button;
         }));
         [...board.children].forEach(label);
+        stopAt(board.children[Math.max(focused, 0)]);
+        if (focused >= 0) board.children[focused].focus();
     };
 
     const KEY = "memory-best-times";
@@ -246,7 +253,8 @@ const $ = (id) => document.getElementById(id);
         return { total: parts.reduce((sum, [, points]) => sum + points, 0), parts };
     };
 
-    const update = () => {
+    let saying = 0;
+    const update = (event) => {
         const value = (name) => Number($(`t-${name}`).value);
         for (const name of ["artist", "finished", "skipped"]) $(`o-${name}`).textContent = value(name);
         const result = score({
@@ -271,6 +279,8 @@ const $ = (id) => document.getElementById(id);
             row.append(name, number, bar);
             return row;
         }));
+        clearTimeout(saying);
+        if (event) saying = setTimeout(() => { $("taste-say").textContent = `Score ${$("taste-score").textContent}. ${$("taste-verdict").textContent}`; }, 600);
     };
 
     $("taste-form").addEventListener("input", update);
@@ -361,8 +371,9 @@ const $ = (id) => document.getElementById(id);
         $("id-b").textContent = b.id?.slice(0, 16) ?? "none";
         const same = a.id && a.id === b.id;
         $("dedupe-verdict").classList.toggle("new", !same);
-        $("dedupe-verdict").textContent = a.error ?? b.error
+        const verdict = a.error ?? b.error
             ?? (same ? "Same ID, so the second listing is dropped as a duplicate." : "Different IDs, so both listings are kept.");
+        if ($("dedupe-verdict").textContent !== verdict) $("dedupe-verdict").textContent = verdict;
     };
 
     $("dedupe-form").addEventListener("submit", (event) => event.preventDefault());

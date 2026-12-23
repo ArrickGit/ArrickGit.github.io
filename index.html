@@ -4,23 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Arrick Ang</title>
-    <meta name="description" content="Arrick Ang, Computer Science student at the National University of Singapore. Bots, games and automation tools, and most recently a software engineer intern at Seagate.">
+    <meta name="description" content="Run and jump through Arrick Ang's portfolio. Computer Science student at the National University of Singapore, most recently a software engineer intern at Seagate.">
     <link rel="canonical" href="https://arrickgit.github.io/">
-    <meta name="theme-color" content="#1b5bc9" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#143f8f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffd21f">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Arrick Ang">
-    <meta property="og:description" content="Computer Science student at NUS. I build bots, games and automation tools.">
+    <meta property="og:description" content="A portfolio you can run and jump through. Computer Science student at NUS who builds bots, games and automation tools.">
     <meta property="og:url" content="https://arrickgit.github.io/">
     <meta property="og:image" content="https://arrickgit.github.io/assets/img/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Arrick Ang, with memory game cards showing his projects">
+    <meta property="og:image:alt" content="A cartoon street with Arrick Ang spelled out in giant letters">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="assets/js/gsap.min.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="town.js" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -34,7 +36,7 @@
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#experience">Skip the game</a>
 
 <!-- Card artwork, reused by the memory game -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -113,66 +115,84 @@
     </symbol>
 </svg>
 
-<header class="hero band">
+<header>
+    <a class="brand" href="#stage">Arrick Ang</a>
     <nav aria-label="Main">
-        <a class="brand" href="#main">Arrick Ang</a>
-        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#earlier">Earlier work</a>
-        <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </nav>
-
-    <div class="wrap hero-grid" id="main" tabindex="-1">
-        <div class="intro">
-            <h1>Arrick Ang</h1>
-            <p class="lede">Computer Science student at the National University of Singapore. I build bots, games and automation tools, and most recently interned as a software engineer at Seagate.</p>
-            <p class="open">Open to internships and collaborative projects.</p>
-            <p class="actions">
-                <a class="btn solid" href="#projects">See my projects</a>
-                <a class="btn" href="https://github.com/ArrickGit">GitHub</a>
-                <a class="btn" href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a>
-            </p>
-        </div>
-
-        <section class="game" aria-labelledby="game-title">
-            <div class="game-head">
-                <h2 id="game-title">Memory game</h2>
-                <p><span id="time">00:00</span> <span class="dim">time</span></p>
-                <p><span id="left">8</span> <span class="dim">pairs left</span></p>
-            </div>
-            <div class="board" id="board" role="group" aria-label="Sixteen cards, eight pairs"></div>
-            <noscript><p>The memory game needs JavaScript. Everything else on this page works without it.</p></noscript>
-            <p class="status" id="status" role="status">Every card is one of my projects. Deal to shuffle them and start.</p>
-            <div class="game-actions">
-                <button class="btn solid" id="deal" type="button">Deal the cards</button>
-                <label class="btn" for="own">Use your own 8 pictures</label>
-                <input id="own" type="file" accept="image/*" multiple aria-describedby="own-note">
-                <button class="btn" id="mine" type="button" hidden>Back to my cards</button>
-            </div>
-            <p class="note" id="own-note">Your pictures stay in this browser. <span id="best"></span></p>
-        </section>
-    </div>
 </header>
 
-<main>
-    <section class="band" id="projects" aria-labelledby="projects-title">
-        <div class="wrap">
-            <h2 id="projects-title">Projects</h2>
+<section class="stage" id="stage" aria-labelledby="name">
+    <canvas id="town" tabindex="-1" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+        <h1 id="name">Arrick Ang</h1>
+        <p class="lede">I'm a Computer Science student at NUS. I build bots, games and automation tools, and most recently interned as a software engineer at Seagate.</p>
+        <p class="actions">
+            <a class="btn" href="#experience">Skip the game</a>
+            <a class="btn pale" href="mailto:arrickang2001@gmail.com">Email me</a>
+        </p>
+        <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> to run, <kbd>Space</kbd> to jump, <kbd>Enter</kbd> to go inside</p>
+        <p class="how touch">Run right to see my work. Tap a building to go inside.</p>
+    </div>
+    <p class="kopi" id="kopi" role="status" hidden></p>
+    <button class="btn enter" id="enter" type="button" hidden>Go inside <span></span></button>
+    <div class="pad">
+        <button type="button" data-hold="left" aria-label="Run left"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12z"/></svg></button>
+        <button type="button" data-hold="right" aria-label="Run right"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l14 12-14 12z"/></svg></button>
+        <button type="button" id="jump">Jump</button>
+    </div>
+</section>
 
-            <article class="project" id="discord-bot">
-                <div class="about-project">
-                    <h3>Discord Music Bot</h3>
-                    <p>A self-hosted, multi-server bot that plays YouTube, SoundCloud and Spotify links, and learns each person's taste so it can pick the next song.</p>
-                    <ul>
-                        <li>Each server gets its own queue, volume, loop mode and settings.</li>
-                        <li>After a restart it rejoins and picks the song up where it stopped.</li>
-                        <li>Deploying is a <code>git push</code>: the server checks for new commits every minute.</li>
-                    </ul>
-                    <p class="tech">Python, SQLite, Docker</p>
-                    <p><a href="https://github.com/ArrickGit/discord-bot">Discord Music Bot on GitHub</a></p>
-                </div>
-                <div class="demo" id="taste">
+<main>
+    <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div class="tiles">
+            <article class="half tall blue" id="seagate">
+                <canvas data-place="seagate" aria-hidden="true"></canvas>
+                <h3>Seagate</h3>
+                <p class="role">Software Engineer Intern</p>
+                <p>May 2026 to Nov 2026, Singapore</p>
+                <p>My most recent role: software engineering for manufacturing automation.</p>
+            </article>
+            <article class="half side yellow" id="cyberarmy">
+                <canvas data-place="cyberarmy" aria-hidden="true"></canvas>
+                <h3>CyberArmy</h3>
+                <p class="role">Full-Stack Developer Intern</p>
+                <p>May 2025 to Aug 2025, Bandung, Indonesia</p>
+            </article>
+            <article class="quarter pink" id="saf">
+                <canvas data-place="saf" aria-hidden="true"></canvas>
+                <h3>Singapore Armed Forces</h3>
+                <p class="role">Intelligence Research Assistant</p>
+                <p>Jul 2022 to Jul 2024, Singapore</p>
+            </article>
+            <article class="quarter orange" id="csit">
+                <canvas data-place="csit" aria-hidden="true"></canvas>
+                <h3>Centre for Strategic Infocomm Technologies</h3>
+                <p class="role">Software Engineer Intern</p>
+                <p>Sep 2021 to Feb 2022, Singapore. R&amp;D environment.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div class="tiles">
+            <article class="half yellow" id="discord-bot">
+                <canvas data-place="discord-bot" aria-hidden="true"></canvas>
+                <h3>Discord Music Bot</h3>
+                <p>A self-hosted, multi-server bot that plays YouTube, SoundCloud and Spotify links, and learns each person's taste so it can pick the next song.</p>
+                <ul>
+                    <li>Each server gets its own queue, volume, loop mode and settings.</li>
+                    <li>After a quick restart it rejoins and resumes the song if people are still listening.</li>
+                    <li>Deploying is a <code>git push</code>: the server checks for new commits every minute.</li>
+                </ul>
+                <p class="tech">Python, SQLite, Docker</p>
+                <p class="links"><a href="https://github.com/ArrickGit/discord-bot">Code on GitHub</a></p>
+                <details><summary>Try the song picker</summary><div class="demo" id="taste">
                     <h4>Would the bot pick this song for you?</h4>
                     <p>Change your history with one song. The score uses the bot's real weights.</p>
                     <div class="demo-cols">
@@ -199,28 +219,27 @@
                                 <option value="hours">Within the past two hours</option>
                             </select>
                         </form>
-                        <div class="result" aria-live="polite">
+                        <div class="result">
                             <p class="big" id="taste-score">61</p>
                             <p id="taste-verdict">In the running for /random.</p>
                             <div id="taste-bars" class="bars"></div>
+                            <p class="unseen" id="taste-say" role="status"></p>
                         </div>
                     </div>
-                </div>
+                </div></details>
             </article>
-
-            <article class="project" id="rift-rush">
-                <div class="about-project">
-                    <h3>Rift Rush</h3>
-                    <p>A 2.5D action roguelite for Roblox, playable on PC, mobile and console, with weapon reforging and rebirths for long-term progress.</p>
-                    <ul>
-                        <li>Eight weapons and 20 upgrade cards, ten of which reshape your attacks.</li>
-                        <li>The server decides damage, currency and rolls, so a modified client can't cheat them.</li>
-                        <li>Two pity counters cap how unlucky a player can get.</li>
-                    </ul>
-                    <p class="tech">Luau, Rojo</p>
-                    <p><a href="https://github.com/ArrickGit/Rift-Rush">Rift Rush on GitHub</a></p>
-                </div>
-                <div class="demo night" id="reforge">
+            <article class="half pink" id="rift-rush">
+                <canvas data-place="rift-rush" aria-hidden="true"></canvas>
+                <h3>Rift Rush</h3>
+                <p>A 2.5D action roguelite for Roblox, built for PC, mobile and console, with weapon reforging and rebirths for long-term progress.</p>
+                <ul>
+                    <li>Eight weapons and 20 upgrade cards, ten of which reshape your attacks.</li>
+                    <li>The server decides damage, currency and rolls, so a modified client can't fake them.</li>
+                    <li>Two pity counters cap how unlucky a player can get.</li>
+                </ul>
+                <p class="tech">Luau, Rojo</p>
+                <p class="links"><a href="https://github.com/ArrickGit/Rift-Rush">Code on GitHub</a></p>
+                <details><summary>Try reforging a weapon</summary><div class="demo night" id="reforge">
                     <h4>Reforge a weapon</h4>
                     <p>The game's real odds and pity rules, ported from its Luau config.</p>
                     <p class="roll" id="roll" role="status">Roll to reforge your greatsword.</p>
@@ -231,22 +250,16 @@
                         <button class="btn" id="roll10" type="button">Roll 10 times</button>
                         <button class="btn" id="roll0" type="button">Reset</button>
                     </p>
-                </div>
+                </div></details>
             </article>
-
-            <article class="project" id="openclaw">
-                <div class="about-project">
-                    <h3>Agent Workflows on OpenClaw</h3>
-                    <p>Scheduled workflows I built on OpenClaw, an open-source, self-hosted AI assistant made by others. My rule: a plausible model response does not count as success.</p>
-                    <ul>
-                        <li>Four workflows: a stock observer, a game-market monitor, an internship search and a home media library.</li>
-                        <li>A run is only done once its output is validated and saved.</li>
-                        <li>A source that fails to load never marks a listing as closed.</li>
-                    </ul>
-                    <p class="tech">Python</p>
-                    <p><a href="https://github.com/ArrickGit/openclaw-agent-system">Write-up and simulated demos on GitHub</a></p>
-                </div>
-                <div class="demo" id="dedupe">
+            <article class="third blue" id="openclaw">
+                <canvas data-place="openclaw" aria-hidden="true"></canvas>
+                <h3>Agent Workflows on OpenClaw</h3>
+                <p>Scheduled workflows I built on OpenClaw, an open-source AI assistant made by others: a stock observer, a game-market monitor, an internship search and a media library.</p>
+                <p>A run only counts as done once its output is validated and saved. A source that fails to load never marks a listing as closed.</p>
+                <p class="tech">Python</p>
+                <p class="links"><a href="https://github.com/ArrickGit/openclaw-agent-system">Write-up on GitHub</a></p>
+                <details><summary>Try the duplicate checker</summary><div class="demo" id="dedupe">
                     <h4>Have we seen this listing before?</h4>
                     <p>Each listing is cleaned up, then hashed. Edit either one and watch its ID.</p>
                     <form class="listings" id="dedupe-form">
@@ -265,145 +278,124 @@
                     </form>
                     <p class="verdict" id="dedupe-verdict" role="status">Same ID, so the second listing is dropped as a duplicate.</p>
                     <p class="note">Simulated listings. IDs are the first 16 characters of a SHA-256 hash.</p>
-                </div>
+                </div></details>
             </article>
-
-            <div class="pair">
-                <article id="recruiterplus">
-                    <img src="assets/img/recruiterplus.webp" width="1280" height="752" loading="lazy" alt="RecruiterPlus window: a command box, a list of candidates marked Interviewed or Not Interviewed, and a details panel">
-                    <h3>RecruiterPlus</h3>
-                    <p>A desktop app for managing interview details, driven by typed commands. Built by a team of five for the NUS module CS2103, on top of AddressBook-Level3.</p>
-                    <p>I had 43 pull requests merged, covering the interface, the help window, the remark and unmark commands, and the user and developer guides.</p>
-                    <p class="tech">Java</p>
-                    <p><a href="https://ay2526s2-cs2103-f09-2.github.io/tp/">RecruiterPlus website</a> <a href="https://github.com/AY2526S2-CS2103-F09-2/tp">Source on GitHub</a></p>
-                </article>
-                <article id="memory-game">
-                    <img src="assets/img/memory-game.webp" width="1280" height="720" loading="lazy" alt="The original Unity memory game: a four by four grid of blue cards on grass, with a matching pair of mahjong tiles turned over">
-                    <h3>Custom Memory Card Game</h3>
-                    <p>The Unity original of the game at the top of this page. Match eight pairs against the clock, using the built-in pictures or eight of your own.</p>
-                    <p>Blue card backs mean the basic deck and red ones mean your own pictures. The web version keeps that rule.</p>
-                    <p class="tech">Unity, C#</p>
-                    <p><a href="https://github.com/ArrickGit/Custom-Memory-Card-Game">Custom Memory Card Game on GitHub</a></p>
-                </article>
+            <article class="third orange" id="recruiterplus">
+                <canvas data-place="recruiterplus" aria-hidden="true"></canvas>
+                <h3>RecruiterPlus</h3>
+                <p>A desktop app for managing interview details with typed commands, built by a team of five for NUS module CS2103 on top of AddressBook-Level3.</p>
+                <p>I built the unmark command, fixed the remark command, tightened filter checks and fixed a bug that made data disappear without warning. I also wrote parts of the user and developer guides.</p>
+                <p class="tech">Java</p>
+                <p class="links"><a href="https://ay2526s2-cs2103-f09-2.github.io/tp/">Product site</a> <a href="https://github.com/AY2526S2-CS2103-F09-2/tp">Code on GitHub</a></p>
+                <details><summary>See a screenshot</summary><img src="assets/img/recruiterplus.webp" width="1280" height="752" loading="lazy" alt="RecruiterPlus window: a command box, a list of candidates marked Interviewed or Not Interviewed, and a details panel"></details>
+            </article>
+            <article class="third green" id="memory-game">
+                <canvas data-place="memory-game" aria-hidden="true"></canvas>
+                <h3>Custom Memory Card Game</h3>
+                <p>A Unity game where you match eight pairs against the clock, with the built-in pictures or eight of your own.</p>
+                <p>I rebuilt it for the browser, so you can play it right here.</p>
+                <p class="tech">Unity, C#</p>
+                <p class="links"><a href="https://github.com/ArrickGit/Custom-Memory-Card-Game">Unity version on GitHub</a></p>
+                <details><summary>Play it here</summary><div class="game"><div class="game-head">
+                
+                <p><span id="time">00:00</span> <span class="dim">time</span></p>
+                <p><span id="left">8</span> <span class="dim">pairs left</span></p>
             </div>
-
-            <h3 class="small-title">Smaller builds</h3>
-            <ul class="small">
-                <li><a href="https://github.com/ArrickGit/Sneeze-Bless-Telegram-Bot">Sneeze Bless Bot</a><p>A Telegram bot that keeps score of who says "bless you" first in a group chat.</p><p class="tech">Python, FastAPI, MongoDB</p></li>
-                <li><a href="https://marketplace-monitor-blue.vercel.app">Marketplace Monitor</a><p>A live site charting daily prices and short-term trends for game marketplace items.</p><p class="tech">JavaScript, Chart.js</p></li>
-                <li><a href="https://github.com/ArrickGit/audio-checker">Audio Checker</a><p>Compares voice-over lengths across eight languages and reports the differences as a CSV.</p><p class="tech">Python</p></li>
-            </ul>
+            <div class="board" id="board" role="group" aria-label="Sixteen cards, eight pairs"></div>
+            <noscript><p>The memory game needs JavaScript. Everything else on this page works without it.</p></noscript>
+            <p class="status" id="status" role="status">Every card is one of my projects. Deal to shuffle them and start.</p>
+            <div class="game-actions">
+                <button class="btn solid" id="deal" type="button">Deal the cards</button>
+                <label class="btn" for="own">Use your own 8 pictures</label>
+                <input id="own" type="file" accept="image/*" multiple aria-describedby="own-note">
+                <button class="btn" id="mine" type="button" hidden>Back to my cards</button>
+            </div>
+            <p class="note" id="own-note">Your pictures stay in this browser. <span id="best"></span></p></div></details>
+            </article>
+            <article class="third small pink" id="sneeze-bot">
+                <canvas data-place="sneeze-bot" aria-hidden="true"></canvas>
+                <h3>Sneeze Bless Bot</h3>
+                <p>A Telegram bot that keeps score of who says "bless you" first in a group chat.</p>
+                <p class="tech">Python, FastAPI, MongoDB</p>
+                <p class="links"><a href="https://github.com/ArrickGit/Sneeze-Bless-Telegram-Bot">Code on GitHub</a></p>
+            </article>
+            <article class="third small green" id="marketplace">
+                <canvas data-place="marketplace" aria-hidden="true"></canvas>
+                <h3>Marketplace Monitor</h3>
+                <p>A live site charting daily prices and short-term trends for game marketplace items.</p>
+                <p class="tech">JavaScript, Chart.js</p>
+                <p class="links"><a href="https://marketplace-monitor-blue.vercel.app">Open the live site</a></p>
+            </article>
+            <article class="third small yellow" id="audio-checker">
+                <canvas data-place="audio-checker" aria-hidden="true"></canvas>
+                <h3>Audio Checker</h3>
+                <p>Compares voice-over lengths across eight languages and reports the differences as a CSV.</p>
+                <p class="tech">Python</p>
+                <p class="links"><a href="https://github.com/ArrickGit/audio-checker">Code on GitHub</a></p>
+            </article>
         </div>
     </section>
 
-    <section class="band tint" id="experience" aria-labelledby="experience-title">
-        <div class="wrap">
-            <h2 id="experience-title">Experience</h2>
-            <ol class="roles">
-                <li class="latest">
-                    <div><h3>Seagate</h3><p>Software Engineer Intern, Singapore</p><p class="dim">Software engineering for manufacturing automation</p></div>
-                    <div class="when"><p>May 2026 to Nov 2026 <strong>Latest</strong></p><div class="track"><i style="left:88.900%;width:9.700%"></i></div></div>
-                </li>
-                <li>
-                    <div><h3>CyberArmy</h3><p>Full-Stack Developer Intern, Bandung, Indonesia</p><p class="dim">Full-stack development and product engineering</p></div>
-                    <div class="when"><p>May 2025 to Aug 2025</p><div class="track"><i style="left:72.200%;width:5.600%"></i></div></div>
-                </li>
-                <li>
-                    <div><h3>Singapore Armed Forces</h3><p>Intelligence Research Assistant, Singapore</p><p class="dim">Research and analysis</p></div>
-                    <div class="when"><p>Jul 2022 to Jul 2024</p><div class="track"><i style="left:25%;width:34.700%"></i></div></div>
-                </li>
-                <li>
-                    <div><h3>Centre for Strategic Infocomm Technologies</h3><p>Software Engineer Intern, Singapore</p><p class="dim">Software engineering in an R&amp;D environment</p></div>
-                    <div class="when"><p>Sep 2021 to Feb 2022</p><div class="track"><i style="left:11.100%;width:8.300%"></i></div></div>
-                </li>
-            </ol>
-            <div class="years" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-        </div>
-    </section>
-
-    <section class="band" id="earlier" aria-labelledby="earlier-title">
-        <div class="wrap">
-            <h2 id="earlier-title">Earlier coursework and projects</h2>
-            <p class="sub">A 2021 hackathon entry, and coursework from Temasek Polytechnic.</p>
-            <div class="earlier">
-                <article class="wide" id="vaccine">
-                    <img src="assets/img/vaccine-scheduling.webp" width="960" height="484" loading="lazy" alt="Vaccine scheduling site with a red banner and a Schedule an Appointment button">
-                    <h3><a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021">Vaccine Scheduling</a></h3>
-                    <p>Hackathon 2021, team of three. Patients book, check in and edit appointments, and people aged 65 and above get priority.</p>
-                    <p class="tech">Java (JSP), Oracle SQL</p>
-                </article>
-                <article class="wide" id="stamps">
-                    <img src="assets/img/stamp-catalogue.webp" width="870" height="750" loading="lazy" alt="Stamp Catalogue login page beside a collage of postage stamps">
-                    <h3><a href="https://github.com/ArrickGit/TP_Java_StampCatalogue">Stamp Catalogue</a></h3>
-                    <p>An object-oriented desktop app with registration and login, for adding, viewing and updating a stamp collection saved to a text file.</p>
-                    <p class="tech">Java</p>
-                </article>
-                <article id="concrete">
-                    <div class="panel">
-                        <p>Fit to concrete strength (R²)</p>
-                        <p class="r2"><span>Linear regression</span><b>0.62</b><i style="width:62%"></i></p>
-                        <p class="r2"><span>Neural network</span><b>0.85</b><i class="hot" style="width:85%"></i></p>
-                    </div>
-                    <h3><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">AI/ML Project A</a></h3>
-                    <p>Predicts the strength of concrete from its mix and age. The network was scored on held-out data, the regression on the data it was fitted to.</p>
-                    <p class="tech">Python, scikit-learn, TensorFlow</p>
-                </article>
-                <article id="textgen">
-                    <div class="panel book">
-                        <svg viewBox="0 0 100 125" aria-hidden="true"><use href="#face-book"/></svg>
-                        <p>Prompt used in the notebook: <q>In a land full of mist</q></p>
-                    </div>
-                    <h3><a href="https://github.com/ArrickGit/TP_AIML_ProjectB">AI/ML Project B</a></h3>
-                    <p>Two-layer LSTM networks that generate text a word at a time, trained on War and Peace and Alice in Wonderland.</p>
-                    <p class="tech">Python, TensorFlow</p>
-                </article>
-                <article id="c-project">
-                    <pre class="panel term">Broadband Subscription 2
-
-Please Enter A, B, C or Q:
-A) TotalSubscriptions
-B) Average Subscription
-C) Highest Ratio
-Q) Exit the Menu</pre>
-                    <h3><a href="https://github.com/ArrickGit/TP_C_FinalProject">C Final Project</a></h3>
-                    <p>A menu-driven console program that totals, averages and compares DSL, cable modem and fibre subscriptions.</p>
-                    <p class="tech">C</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="band tint" id="about" aria-labelledby="about-title">
-        <div class="wrap about">
-            <div>
-                <h2 id="about-title">About me</h2>
-                <p>I study Computer Science at the National University of Singapore. Before that I was at Temasek Polytechnic, where most of my earlier coursework comes from.</p>
-            </div>
-            <dl class="tools">
-                <div><dt>Python</dt><dd>Discord bot, agent workflows, AI/ML</dd></div>
-                <div><dt>Java</dt><dd>RecruiterPlus, Stamp Catalogue</dd></div>
-                <div><dt>JavaScript</dt><dd>Marketplace Monitor, this site</dd></div>
-                <div><dt>Luau</dt><dd>Rift Rush</dd></div>
-                <div><dt>C# and C</dt><dd>Unity memory game, C coursework</dd></div>
-                <div><dt>FastAPI, MongoDB</dt><dd>Sneeze Bless Bot</dd></div>
-                <div><dt>SQLite, Docker</dt><dd>Discord bot</dd></div>
-            </dl>
+    <section id="earlier" aria-labelledby="earlier-title">
+        <h2 id="earlier-title">Earlier coursework and projects</h2>
+        <p class="sub">A hackathon entry, and coursework from my time at Temasek Polytechnic.</p>
+        <div class="tiles">
+            <article class="half small blue" id="vaccine">
+                <canvas data-place="vaccine" aria-hidden="true"></canvas>
+                <h3>Vaccine Scheduling</h3>
+                <p>A 2021 hackathon entry by a team of three. Patients book, check in and edit appointments, and people aged 65 and above get priority.</p>
+                <p class="tech">Java (JSP), Oracle SQL</p>
+                <p class="links"><a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021">Code on GitHub</a></p>
+                <details><summary>See a screenshot</summary><img src="assets/img/vaccine-scheduling.webp" width="960" height="484" loading="lazy" alt="Vaccine scheduling site with a red banner and a Schedule an Appointment button"></details>
+            </article>
+            <article class="half small orange" id="stamps">
+                <canvas data-place="stamps" aria-hidden="true"></canvas>
+                <h3>Stamp Catalogue</h3>
+                <p>Object-oriented coursework: a desktop app with registration and login, for adding, viewing and updating a stamp collection saved to a text file.</p>
+                <p class="tech">Java</p>
+                <p class="links"><a href="https://github.com/ArrickGit/TP_Java_StampCatalogue">Code on GitHub</a></p>
+                <details><summary>See a screenshot</summary><img src="assets/img/stamp-catalogue.webp" width="870" height="750" loading="lazy" alt="Stamp Catalogue login page beside a collage of postage stamps"></details>
+            </article>
+            <article class="third small yellow" id="concrete">
+                <canvas data-place="concrete" aria-hidden="true"></canvas>
+                <h3>AI/ML Project A</h3>
+                <p>Predicts the strength of concrete from its mix and age. The neural network reached an R² of 0.85 on held-out data.</p>
+                <p class="tech">Python, scikit-learn, TensorFlow</p>
+                <p class="links"><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">Notebooks on GitHub</a></p>
+            </article>
+            <article class="third small pink" id="textgen">
+                <canvas data-place="textgen" aria-hidden="true"></canvas>
+                <h3>AI/ML Project B</h3>
+                <p>Two-layer LSTM networks that generate text a word at a time, trained on War and Peace and Alice in Wonderland.</p>
+                <p class="tech">Python, TensorFlow</p>
+                <p class="links"><a href="https://github.com/ArrickGit/TP_AIML_ProjectB">Notebook on GitHub</a></p>
+            </article>
+            <article class="third small green" id="c-project">
+                <canvas data-place="c-project" aria-hidden="true"></canvas>
+                <h3>C Final Project</h3>
+                <p>A menu-driven console program that totals, averages and compares DSL, cable modem and fibre subscriptions.</p>
+                <p class="tech">C</p>
+                <p class="links"><a href="https://github.com/ArrickGit/TP_C_FinalProject">Code on GitHub</a></p>
+            </article>
         </div>
     </section>
 </main>
 
-<footer class="contact band" id="contact">
-    <div class="wrap">
+<footer id="contact">
+    <article id="contact-card">
+        <canvas data-place="contact-card" aria-hidden="true"></canvas>
         <h2>Get in touch</h2>
         <p>I'm open to internships and collaborative projects.</p>
         <p class="mail"><a href="mailto:arrickang2001@gmail.com">arrickang2001@gmail.com</a></p>
-        <p class="actions">
-            <a class="btn" href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a>
-            <a class="btn" href="https://github.com/ArrickGit">GitHub</a>
-        </p>
-        <p class="note">© 2026 Arrick Ang</p>
-    </div>
+        <p class="links"><a href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a> <a href="https://github.com/ArrickGit">GitHub</a></p>
+    </article>
+    <p class="end">© 2026 Arrick Ang. <a href="#stage">Back to the street</a></p>
 </footer>
+
+<dialog id="panel">
+    <button class="btn" id="leave" type="button">Back outside</button>
+    <div id="room"></div>
+</dialog>
 
 </body>
 </html>

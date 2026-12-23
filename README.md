@@ -1,20 +1,21 @@
 # ArrickGit.github.io
 
-My personal site: <https://arrickgit.github.io/>
+My personal site: <https://arrickgit.github.io/>. Run and jump through a small Singapore street where every building is a job or a project, or scroll past it and read the same things as a normal page.
 
 Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch as it is.
 
-- `index.html`: all the content, plus the card artwork as inline SVG
-- `style.css`: styles, with light and dark colours at the top
+- `index.html`: all the text. Each building opens the `<article>` with the same id, so edit the words here only.
+- `town.js`: the street. Add a building by adding an entry to `PLACES` and an article with a matching id.
 - `script.js`: the memory game and the three project demos
-- `assets/`: fonts and screenshots
+- `style.css`: styles
+- `assets/`: fonts, screenshots and [GSAP](https://gsap.com) 3.13.0
 
-To preview it locally, run `python3 -m http.server` and open <http://localhost:8000>.
+To preview it locally, run `python3 -m http.server` and open <http://localhost:8000>. Add `?at=rift-rush` (or any building's id) to start at that door.
 
 The demos are ports of code in other repos, so update them together:
 
 | Demo | Source |
 | --- | --- |
-| Song score | `bot/recommend.py` in [discord-bot](https://github.com/ArrickGit/discord-bot) |
+| Song picker | `bot/recommend.py` in [discord-bot](https://github.com/ArrickGit/discord-bot) |
 | Weapon reforge | `src/shared/ReforgeConfig.luau` in [Rift-Rush](https://github.com/ArrickGit/Rift-Rush) |
-| Listing IDs | `demo/observation_monitor.py` in [openclaw-agent-system](https://github.com/ArrickGit/openclaw-agent-system) |
+| Duplicate checker | `demo/observation_monitor.py` in [openclaw-agent-system](https://github.com/ArrickGit/openclaw-agent-system) |
