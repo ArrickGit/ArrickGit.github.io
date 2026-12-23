@@ -12,7 +12,7 @@ const $ = (id) => document.getElementById(id);
         { face: "tile", name: "Custom Memory Card Game", art: "mahjong tile", to: "#memory-game" },
         { face: "stamp", name: "Stamp Catalogue", art: "stamp", to: "#stamps" },
         { face: "vaccine", name: "Vaccine Scheduling", art: "syringe", to: "#vaccine" },
-        { face: "book", name: "AI/ML Project B", art: "book", to: "#textgen" },
+        { face: "book", name: "War and Peace Text Generator", art: "book", to: "#textgen" },
     ];
     // Spreads the pairs out while the deck is shown face up.
     const SHOWN = [0, 1, 2, 3, 4, 5, 6, 7, 2, 3, 0, 1, 6, 7, 4, 5];

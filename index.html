@@ -22,6 +22,7 @@
     <script>document.documentElement.classList.add("js")</script>
     <script src="assets/js/gsap.min.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="popup.js" defer></script>
     <script src="town.js" defer></script>
     <script type="application/ld+json">
     {
@@ -131,14 +132,17 @@
         <h1 id="name">Arrick Ang</h1>
         <p class="lede">I'm a Computer Science student at NUS. I build bots, games and automation tools, and most recently interned as a software engineer at Seagate.</p>
         <p class="actions">
-            <a class="btn" href="#experience">Skip the game</a>
-            <a class="btn pale" href="mailto:arrickang2001@gmail.com">Email me</a>
+            <button class="btn play" id="play" type="button">Play</button>
+            <a class="btn pale" href="#experience">Just show me the work</a>
         </p>
         <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> to run, <kbd>Space</kbd> to jump, <kbd>Enter</kbd> to go inside</p>
         <p class="how touch">Run right to see my work. Tap a building to go inside.</p>
     </div>
-    <p class="kopi" id="kopi" role="status" hidden></p>
-    <button class="btn enter" id="enter" type="button" hidden>Go inside <span></span></button>
+    <p class="kopi" id="kopi" role="status">0 of 15 kopi</p>
+    <div class="prompts">
+        <button class="btn enter" id="enter" type="button" hidden>Go inside <span></span> <kbd>Enter</kbd></button>
+        <button class="btn pale" id="bus" type="button" hidden>Ride the bus back</button>
+    </div>
     <div class="pad">
         <button type="button" data-hold="left" aria-label="Run left"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12z"/></svg></button>
         <button type="button" data-hold="right" aria-label="Run right"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l14 12-14 12z"/></svg></button>
@@ -148,7 +152,9 @@
 
 <main>
     <section id="experience" aria-labelledby="experience-title">
+        <canvas class="purin" data-purin="wave" aria-hidden="true"></canvas>
         <h2 id="experience-title">Experience</h2>
+        <p class="sub">I work in Python, Java, JavaScript, Luau and C, with FastAPI, MongoDB, SQLite, Docker and Git.</p>
         <div class="tiles">
             <article class="half tall blue" id="seagate">
                 <canvas data-place="seagate" aria-hidden="true"></canvas>
@@ -173,12 +179,14 @@
                 <canvas data-place="csit" aria-hidden="true"></canvas>
                 <h3>Centre for Strategic Infocomm Technologies</h3>
                 <p class="role">Software Engineer Intern</p>
-                <p>Sep 2021 to Feb 2022, Singapore. R&amp;D environment.</p>
+                <p>Sep 2021 to Feb 2022, Singapore</p>
+                <p>Software engineering in an R&amp;D environment.</p>
             </article>
         </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
+        <canvas class="purin" data-purin="sit" aria-hidden="true"></canvas>
         <h2 id="projects-title">Projects</h2>
         <div class="tiles">
             <article class="half yellow" id="discord-bot">
@@ -296,12 +304,13 @@
                 <p>I rebuilt it for the browser, so you can play it right here.</p>
                 <p class="tech">Unity, C#</p>
                 <p class="links"><a href="https://github.com/ArrickGit/Custom-Memory-Card-Game">Unity version on GitHub</a></p>
-                <details><summary>Play it here</summary><div class="game"><div class="game-head">
+                <details><summary>Play it here</summary><div class="game">
+<div class="board" id="board" role="group" aria-label="Sixteen cards, eight pairs"></div>
+<div class="game-side"><div class="game-head">
                 
                 <p><span id="time">00:00</span> <span class="dim">time</span></p>
                 <p><span id="left">8</span> <span class="dim">pairs left</span></p>
             </div>
-            <div class="board" id="board" role="group" aria-label="Sixteen cards, eight pairs"></div>
             <noscript><p>The memory game needs JavaScript. Everything else on this page works without it.</p></noscript>
             <p class="status" id="status" role="status">Every card is one of my projects. Deal to shuffle them and start.</p>
             <div class="game-actions">
@@ -310,7 +319,7 @@
                 <input id="own" type="file" accept="image/*" multiple aria-describedby="own-note">
                 <button class="btn" id="mine" type="button" hidden>Back to my cards</button>
             </div>
-            <p class="note" id="own-note">Your pictures stay in this browser. <span id="best"></span></p></div></details>
+            <p class="note" id="own-note">Your pictures stay in this browser. <span id="best"></span></p></div></div></details>
             </article>
             <article class="third small pink" id="sneeze-bot">
                 <canvas data-place="sneeze-bot" aria-hidden="true"></canvas>
@@ -337,6 +346,7 @@
     </section>
 
     <section id="earlier" aria-labelledby="earlier-title">
+        <canvas class="purin" data-purin="sleep" aria-hidden="true"></canvas>
         <h2 id="earlier-title">Earlier coursework and projects</h2>
         <p class="sub">A hackathon entry, and coursework from my time at Temasek Polytechnic.</p>
         <div class="tiles">
@@ -358,22 +368,22 @@
             </article>
             <article class="third small yellow" id="concrete">
                 <canvas data-place="concrete" aria-hidden="true"></canvas>
-                <h3>AI/ML Project A</h3>
-                <p>Predicts the strength of concrete from its mix and age. The neural network reached an R² of 0.85 on held-out data.</p>
+                <h3>Concrete Strength Predictor</h3>
+                <p>AI/ML coursework. Predicts the strength of concrete from its mix and age. The neural network reached an R² of 0.85 on held-out data.</p>
                 <p class="tech">Python, scikit-learn, TensorFlow</p>
                 <p class="links"><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">Notebooks on GitHub</a></p>
             </article>
             <article class="third small pink" id="textgen">
                 <canvas data-place="textgen" aria-hidden="true"></canvas>
-                <h3>AI/ML Project B</h3>
-                <p>Two-layer LSTM networks that generate text a word at a time, trained on War and Peace and Alice in Wonderland.</p>
+                <h3>War and Peace Text Generator</h3>
+                <p>AI/ML coursework. Two-layer LSTM networks that generate text a word at a time, trained on War and Peace and Alice in Wonderland.</p>
                 <p class="tech">Python, TensorFlow</p>
                 <p class="links"><a href="https://github.com/ArrickGit/TP_AIML_ProjectB">Notebook on GitHub</a></p>
             </article>
             <article class="third small green" id="c-project">
                 <canvas data-place="c-project" aria-hidden="true"></canvas>
-                <h3>C Final Project</h3>
-                <p>A menu-driven console program that totals, averages and compares DSL, cable modem and fibre subscriptions.</p>
+                <h3>Broadband Subscriptions in C</h3>
+                <p>Final project for C programming: a menu-driven console program that totals, averages and compares DSL, cable modem and fibre subscriptions.</p>
                 <p class="tech">C</p>
                 <p class="links"><a href="https://github.com/ArrickGit/TP_C_FinalProject">Code on GitHub</a></p>
             </article>
@@ -389,12 +399,17 @@
         <p class="mail"><a href="mailto:arrickang2001@gmail.com">arrickang2001@gmail.com</a></p>
         <p class="links"><a href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a> <a href="https://github.com/ArrickGit">GitHub</a></p>
     </article>
-    <p class="end">© 2026 Arrick Ang. <a href="#stage">Back to the street</a></p>
+    <p class="end">© 2026 Arrick Ang. <a href="#stage">Back to the street</a>. Pompompurin belongs to Sanrio; he's here as fan art.</p>
 </footer>
 
 <dialog id="panel">
-    <button class="btn" id="leave" type="button">Back outside</button>
+    <div class="closer"><button class="btn" type="button" data-close>Back outside</button></div>
     <div id="room"></div>
+</dialog>
+
+<dialog id="pop">
+    <div class="closer"><button class="btn" type="button" data-close>Close</button></div>
+    <div id="pop-body"></div>
 </dialog>
 
 </body>

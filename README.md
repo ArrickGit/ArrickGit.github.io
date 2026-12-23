@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 
 - `index.html`: all the text. Each building opens the `<article>` with the same id, so edit the words here only.
 - `town.js`: the street. Add a building by adding an entry to `PLACES` and an article with a matching id.
+- `popup.js`: dialogs that fly out of the button that opened them
 - `script.js`: the memory game and the three project demos
 - `style.css`: styles
 - `assets/`: fonts, screenshots and [GSAP](https://gsap.com) 3.13.0
@@ -19,3 +20,5 @@ The demos are ports of code in other repos, so update them together:
 | Song picker | `bot/recommend.py` in [discord-bot](https://github.com/ArrickGit/discord-bot) |
 | Weapon reforge | `src/shared/ReforgeConfig.luau` in [Rift-Rush](https://github.com/ArrickGit/Rift-Rush) |
 | Duplicate checker | `demo/observation_monitor.py` in [openclaw-agent-system](https://github.com/ArrickGit/openclaw-agent-system) |
+
+Pompompurin is a Sanrio character, drawn here as fan art in `drawPurin` in `town.js`.
