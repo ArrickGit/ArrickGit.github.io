@@ -121,8 +121,9 @@
     <nav aria-label="Main">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#earlier">Earlier work</a>
+        <a class="wide" href="#earlier">Earlier work</a>
         <a href="#contact">Contact</a>
+        <a class="btn" href="#summary"><span class="wide">1-page</span> summary</a>
     </nav>
 </header>
 
@@ -133,7 +134,7 @@
         <p class="lede">I'm a Computer Science student at NUS. I build bots, games and automation tools, and most recently interned as a software engineer at Seagate.</p>
         <p class="actions">
             <button class="btn play" id="play" type="button">Play</button>
-            <a class="btn pale" href="#experience">Just show me the work</a>
+            <a class="btn pale" href="#summary">1-page summary</a>
         </p>
         <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> to run, <kbd>Space</kbd> to jump, <kbd>Enter</kbd> to go inside</p>
         <p class="how touch">Run right to see my work. Tap a building to go inside.</p>
@@ -401,6 +402,65 @@
     </article>
     <p class="end">© 2026 Arrick Ang. <a href="#stage">Back to the street</a>. Pompompurin belongs to Sanrio; he's here as fan art.</p>
 </footer>
+
+<dialog id="summary" aria-labelledby="summary-title">
+    <div class="cv-top">
+        <div>
+            <h2 id="summary-title">Arrick Ang</h2>
+            <p>Computer Science student at NUS who builds bots, games and automation tools. Open to internships and collaborative projects.</p>
+        </div>
+        <p class="actions"><button class="btn" type="button" id="save-pdf">Save as PDF</button> <button class="btn pale" type="button" data-close>Close</button></p>
+    </div>
+    <div class="cv">
+        <div class="cv-side">
+            <h3>Contact</h3>
+            <ul>
+                <li><a href="mailto:arrickang2001@gmail.com">arrickang2001@gmail.com</a></li>
+                <li><a href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a></li>
+                <li><a href="https://github.com/ArrickGit">github.com/ArrickGit</a></li>
+                <li><a href="https://arrickgit.github.io/">arrickgit.github.io</a></li>
+            </ul>
+            <h3>Education</h3>
+            <ul>
+                <li><b>National University of Singapore</b><br>Computer Science</li>
+                <li><b>Temasek Polytechnic</b></li>
+            </ul>
+            <h3>Skills</h3>
+            <ul>
+                <li><b>Languages</b><br>Python, Java, JavaScript, Luau, C, C#</li>
+                <li><b>Tools</b><br>FastAPI, MongoDB, SQLite, Docker, Git, Unity, TensorFlow, scikit-learn</li>
+            </ul>
+        </div>
+        <div class="cv-main">
+            <h3>Experience</h3>
+            <ul class="jobs">
+                <li><h4>Software Engineer Intern, Seagate</h4><p>May 2026 to Nov 2026, Singapore. Manufacturing automation.</p></li>
+                <li><h4>Full-Stack Developer Intern, CyberArmy</h4><p>May 2025 to Aug 2025, Bandung, Indonesia.</p></li>
+                <li><h4>Intelligence Research Assistant, Singapore Armed Forces</h4><p>Jul 2022 to Jul 2024, Singapore.</p></li>
+                <li><h4>Software Engineer Intern, Centre for Strategic Infocomm Technologies</h4><p>Sep 2021 to Feb 2022, Singapore. R&amp;D environment.</p></li>
+            </ul>
+            <h3>Projects</h3>
+            <ul class="two">
+                <li><h4><a href="https://github.com/ArrickGit/discord-bot">Discord Music Bot</a></h4><p>Self-hosted, multi-server music bot that learns each person's taste. <b>Python, SQLite, Docker</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/Rift-Rush">Rift Rush</a></h4><p>2.5D action roguelite for Roblox with server-decided damage and rolls. <b>Luau, Rojo</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/openclaw-agent-system">Agent Workflows on OpenClaw</a></h4><p>Scheduled workflows that validate their output before a run counts as done. <b>Python</b></p></li>
+                <li><h4><a href="https://github.com/AY2526S2-CS2103-F09-2/tp">RecruiterPlus</a></h4><p>Desktop app for managing interviews, built by a team of five at NUS. <b>Java</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/Custom-Memory-Card-Game">Custom Memory Card Game</a></h4><p>Match eight pairs against the clock, with your own pictures if you like. <b>Unity, C#</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/Sneeze-Bless-Telegram-Bot">Sneeze Bless Bot</a></h4><p>Telegram bot that scores who says "bless you" first. <b>Python, FastAPI, MongoDB</b></p></li>
+                <li><h4><a href="https://marketplace-monitor-blue.vercel.app">Marketplace Monitor</a></h4><p>Live site charting daily prices of game marketplace items. <b>JavaScript, Chart.js</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/audio-checker">Audio Checker</a></h4><p>Compares voice-over lengths across eight languages. <b>Python</b></p></li>
+            </ul>
+            <h3>Earlier coursework and projects</h3>
+            <ul class="two">
+                <li><h4><a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021">Vaccine Scheduling</a></h4><p>2021 hackathon entry by a team of three. <b>Java (JSP), Oracle SQL</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/TP_Java_StampCatalogue">Stamp Catalogue</a></h4><p>Desktop app for keeping a stamp collection. <b>Java</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">Concrete Strength Predictor</a></h4><p>Neural network with an R² of 0.85 on held-out data. <b>TensorFlow</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/TP_AIML_ProjectB">War and Peace Text Generator</a></h4><p>LSTM networks that write a word at a time. <b>TensorFlow</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/TP_C_FinalProject">Broadband Subscriptions in C</a></h4><p>Console program that totals and compares subscriptions. <b>C</b></p></li>
+            </ul>
+        </div>
+    </div>
+</dialog>
 
 <dialog id="panel">
     <div class="closer"><button class="btn" type="button" data-close>Back outside</button></div>

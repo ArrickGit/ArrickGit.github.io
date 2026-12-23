@@ -83,5 +83,15 @@ const Popup = (() => {
         if (document.dispatchEvent(new CustomEvent("visit", { detail: id, cancelable: true }))) document.getElementById(id).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
     });
 
+    /* The one-page summary. arrickgit.github.io/#summary opens it directly, so the link can be shared. */
+    const summary = document.getElementById("summary");
+    const showSummary = (rect) => { open(summary, rect); history.replaceState(null, "", "#summary"); };
+    wire(summary);
+    summary.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+    for (const link of document.querySelectorAll('a[href="#summary"]')) link.addEventListener("click", (e) => { e.preventDefault(); showSummary(link.getBoundingClientRect()); });
+    document.getElementById("save-pdf").addEventListener("click", () => print());
+    if (location.hash === "#summary") showSummary();
+    addEventListener("hashchange", () => { if (location.hash === "#summary") showSummary(); });
+
     return { open, close, wire };
 })();
