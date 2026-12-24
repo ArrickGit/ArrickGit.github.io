@@ -986,7 +986,7 @@
             c.got = true;
             if (calm.matches) c.s = 0; else gsap.to(c, { y: "-=90", s: 0, duration: 0.5, ease: "back.in(2)" });
             const n = cups.filter((k) => k.got).length;
-            kopi.textContent = n === cups.length ? "All 15 kopi! You can triple jump" : `${n} of 15 kopi`;
+            kopi.textContent = n === cups.length ? "All 15 kopi! You can triple jump" : n === 1 ? "First kopi! Find all 15 to triple jump" : `${n} of 15 kopi`;
             burst(c.x, c.y, 12, [C.yellow, C.white, "#a0592a"], 260);
             if (n === cups.length) { super3 = true; burst(player.x, player.y - 80, 170, PARTY, 720); }
             if (!calm.matches) gsap.fromTo(kopi, { scale: 1.35 }, { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.4)", overwrite: true });

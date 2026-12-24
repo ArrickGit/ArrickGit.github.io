@@ -105,7 +105,8 @@ const Popup = (() => {
 
 /* GitHub Pages stamps the page with the time of the latest push, so this date keeps itself current. */
 {
-    const updated = document.getElementById("updated");
-    updated.textContent = `Last updated ${new Date(document.lastModified).toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" })}.`;
-    updated.hidden = false;
+    for (const updated of document.querySelectorAll(".updated")) {
+        updated.textContent = `Last updated ${new Date(document.lastModified).toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" })}.`;
+        updated.hidden = false;
+    }
 }

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Arrick Ang</title>
-    <meta name="description" content="Run and jump through Arrick Ang's portfolio. Computer Science student at the National University of Singapore, most recently a software engineer intern at Seagate.">
+    <title>Arrick Ang, backend and AI agent engineer</title>
+    <meta name="description" content="Arrick Ang is a Computer Science student at NUS, most recently a software engineer intern at Seagate, looking for backend, software engineering, forward deployed and AI agent roles.">
     <link rel="canonical" href="https://arrickgit.github.io/">
     <meta name="theme-color" content="#ffd21f">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Arrick Ang">
-    <meta property="og:description" content="A portfolio you can run and jump through. Computer Science student at NUS who builds bots, games and automation tools.">
+    <meta property="og:description" content="A portfolio you can run and jump through. NUS Computer Science student looking for backend, software engineering, forward deployed and AI agent roles.">
     <meta property="og:url" content="https://arrickgit.github.io/">
     <meta property="og:image" content="https://arrickgit.github.io/assets/img/og.png">
     <meta property="og:image:width" content="1200">
@@ -18,12 +18,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
     <script>document.documentElement.classList.add("js")</script>
     <script src="assets/js/gsap.min.js" defer></script>
-    <script src="script.js?v=9" defer></script>
-    <script src="popup.js?v=9" defer></script>
-    <script src="town.js?v=9" defer></script>
+    <script src="script.js?v=10" defer></script>
+    <script src="popup.js?v=10" defer></script>
+    <script src="town.js?v=10" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -37,7 +37,7 @@
 </head>
 <body>
 
-<a class="skip" href="#experience">Skip the game</a>
+<a class="skip" href="#roles">Skip the game</a>
 
 <!-- Card artwork, reused by the memory game -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -131,7 +131,9 @@
     <canvas id="town" tabindex="-1" aria-hidden="true"></canvas>
     <div class="intro" id="intro">
         <h1 id="name">Arrick Ang</h1>
-        <p class="lede">I'm a Computer Science student at NUS. I build bots, games and automation tools, and most recently interned as a software engineer at Seagate. <span class="updated" id="updated" hidden></span></p>
+        <p class="lede">I build backend systems, internal tools and AI agent workflows. <span class="recent">Most recently a software engineer intern at Seagate.</span></p>
+        <p class="want">Looking for <a href="#roles">backend, software engineering, forward deployed and AI agent roles</a>. NUS Computer Science, graduating Dec 2027.</p>
+        <p class="updated" hidden></p>
         <p class="actions">
             <button class="btn play" id="play" type="button">Play</button>
             <a class="btn pale" href="#summary">1-page summary</a>
@@ -139,7 +141,7 @@
         <p class="how keys"><kbd>←</kbd> <kbd>→</kbd> to run, <kbd>Space</kbd> to jump, <kbd>↓</kbd> to lie down, <kbd>Enter</kbd> to go inside</p>
         <p class="how touch">Run right to see my work. Tap a building to go inside.</p>
     </div>
-    <p class="kopi" id="kopi" role="status">0 of 15 kopi</p>
+    <p class="kopi" id="kopi" role="status"></p>
     <div class="prompts">
         <button class="btn enter" id="enter" type="button" hidden>Go inside <span></span> <kbd>Enter</kbd></button>
         <button class="btn pale" id="bus" type="button" hidden>Ride the bus back</button>
@@ -153,6 +155,31 @@
 </section>
 
 <main>
+    <section class="night" id="roles" aria-labelledby="roles-title">
+        <h2 id="roles-title">Roles I'm looking for</h2>
+        <ul class="roles">
+            <li>
+                <h3>Backend engineer</h3>
+                <p>Moving production data off an old system is careful work, and I want more of it. At Seagate I moved 5 production pipelines from Oracle to Python and PostgreSQL, on tables of up to 23 million rows.</p>
+                <p class="links"><a href="#seagate">Seagate</a></p>
+            </li>
+            <li>
+                <h3>Forward deployed engineer</h3>
+                <p>Find the slow, manual step, then build the thing that removes it. My C# web app at Seagate turned a 30-minute check into a single scan, and at CyberArmy in Bandung I built the first version of a security testing tool.</p>
+                <p class="links"><a href="#cyberarmy">CyberArmy</a></p>
+            </li>
+            <li>
+                <h3>AI agent engineer</h3>
+                <p>An agent saying it's done doesn't prove that it is. My scheduled workflows validate their output first, and a run that fails the check sends nothing. When one broke, I wrote up why.</p>
+                <p class="links"><a href="#openclaw">Agent workflows</a> <a href="https://github.com/ArrickGit/openclaw-agent-system/blob/main/incidents/observation-id-validation.md">Incident write-up</a></p>
+            </li>
+            <li>
+                <h3>Software engineer</h3>
+                <p>I'm happy to pick up whatever the problem needs. So far that has been ASP.NET, Flask, Vue.js and Electron at work, and Java, Luau and Docker in my projects.</p>
+                <p class="links"><a href="#projects">Projects</a></p>
+            </li>
+        </ul>
+    </section>
     <section id="experience" aria-labelledby="experience-title">
         <canvas class="purin" data-purin="wave" aria-hidden="true"></canvas>
         <h2 id="experience-title">Experience</h2>
@@ -420,22 +447,47 @@
     <article id="contact-card">
         <canvas data-place="contact-card" aria-hidden="true"></canvas>
         <h2>Get in touch</h2>
-        <p>I'm open to internships and collaborative projects.</p>
+        <p>Hiring for backend, software engineering, forward deployed and AI agent roles? I'd like to hear from you. I'm also open to internships and collaborative projects.</p>
         <p class="mail"><a href="mailto:arrickang2001@gmail.com">arrickang2001@gmail.com</a></p>
         <p class="links"><a href="https://www.linkedin.com/in/arrick-ang-7628991b2/">LinkedIn</a> <a href="https://github.com/ArrickGit">GitHub</a></p>
     </article>
-    <p class="end">© 2026 Arrick Ang. <a href="#stage">Back to the street</a>. Pompompurin belongs to Sanrio; he's here as fan art.</p>
+    <p class="end">© 2026 Arrick Ang. <a href="#stage">Back to the street</a>. Pompompurin belongs to Sanrio; he's here as fan art. <span class="updated" hidden></span></p>
 </footer>
 
 <dialog id="summary" aria-labelledby="summary-title">
     <div class="cv-top">
         <div>
             <h2 id="summary-title">Arrick Ang</h2>
-            <p>Computer Science student at NUS who builds bots, games and automation tools. Open to internships and collaborative projects.</p>
+            <p>Looking for backend, software engineering, forward deployed and AI agent roles. Open to internships.<br>NUS Computer Science, graduating December 2027.</p>
         </div>
         <p class="actions"><button class="btn" type="button" id="save-pdf">Save as PDF</button> <button class="btn pale" type="button" data-close>Close</button></p>
     </div>
     <div class="cv">
+        <div class="cv-main">
+            <h3>Experience</h3>
+            <ul class="jobs">
+                <li><h4>Software Engineer Intern, Seagate</h4><p>May 2026 to Nov 2026, Singapore. Moved 5 production pipelines from Oracle to Python and PostgreSQL, built an ASP.NET approval workflow for database changes, and built a C# web app that turned a 30-minute check into a single scan.</p></li>
+                <li><h4>Full-Stack Developer Intern, CyberArmy</h4><p>May 2025 to Aug 2025, Bandung, Indonesia. Built the first version of its Proxy Interceptor, a web security testing tool, in Vue.js, Flask, mitmproxy and Electron, plus a port scanner and a subdomain finder.</p></li>
+                <li><h4>Intelligence Research Assistant, Singapore Armed Forces</h4><p>Jul 2022 to Jul 2024, Singapore. Spatial analysis and mapping with ArcGIS and ERDAS.</p></li>
+                <li><h4>Software Engineer Intern, Centre for Strategic Infocomm Technologies</h4><p>Sep 2021 to Feb 2022, Singapore. Compared Kibana Lens and Tableau for self-service analytics on Elasticsearch.</p></li>
+            </ul>
+            <h3>Selected projects</h3>
+            <ul class="two">
+                <li><h4><a href="https://github.com/ArrickGit/openclaw-agent-system">Agent Workflows on OpenClaw</a></h4><p>Scheduled workflows that validate their output before a run counts as done. <b>Python</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/discord-bot">Discord Music Bot</a></h4><p>Self-hosted, multi-server music bot that learns each person's taste. <b>Python, SQLite, Docker</b></p></li>
+                <li><h4><a href="https://github.com/ArrickGit/Rift-Rush">Rift Rush</a></h4><p>2.5D action roguelite for Roblox with server-decided damage and rolls. <b>Luau, Rojo</b></p></li>
+                <li><h4><a href="https://github.com/AY2526S2-CS2103-F09-2/tp">RecruiterPlus</a></h4><p>Desktop app for managing interviews, built by a team of five at NUS. <b>Java</b></p></li>
+                <li><h4><a href="#waste-guard">Smart Waste Disposal Guard</a></h4><p>Detects waste around HDB estates. Funded by the town council and NEA. <b>YOLOv3, Jetson Nano</b></p></li>
+                <li><h4><a href="#reminiscence">Intelligent Reminiscence Therapy</a></h4><p>Reads emotions for dementia therapy. Smart Nation Award finalist. <b>Python, Librosa, C#</b></p></li>
+            </ul>
+            <p class="more"><a href="#projects">See all 15 projects</a></p>
+            <h3>Skills</h3>
+            <ul class="two">
+                <li><b>Languages</b><br>Python, C#, SQL, JavaScript, Java, Luau, C</li>
+                <li><b>Frameworks</b><br>ASP.NET, Flask, FastAPI, Vue.js, Node.js, Electron, TensorFlow</li>
+                <li><b>Data and tools</b><br>PostgreSQL, Oracle, MongoDB, SQLite, Elasticsearch, RabbitMQ, Docker, Linux, Git, Tableau, Unity</li>
+            </ul>
+        </div>
         <div class="cv-side">
             <h3>Contact</h3>
             <ul>
@@ -449,44 +501,8 @@
                 <li><b>National University of Singapore</b><br>Bachelor of Computing in Computer Science, Aug 2024 to Dec 2027</li>
                 <li><b>Temasek Polytechnic</b><br>Diploma with Merit in Computer Engineering, CSIT Diploma Scholarship, Apr 2019 to Apr 2022</li>
             </ul>
-            <h3>Skills</h3>
-            <ul>
-                <li><b>Languages</b><br>Python, C#, SQL, JavaScript, Java, Luau, C</li>
-                <li><b>Frameworks</b><br>ASP.NET, Flask, FastAPI, Vue.js, Node.js, Electron, TensorFlow</li>
-                <li><b>Data</b><br>PostgreSQL, Oracle, MongoDB, SQLite, Elasticsearch, Tableau</li>
-                <li><b>Tools</b><br>Git, Linux, Docker, RabbitMQ, Unity</li>
-                <li><b>Spoken</b><br>English, Mandarin, elementary Japanese</li>
-            </ul>
-        </div>
-        <div class="cv-main">
-            <h3>Experience</h3>
-            <ul class="jobs">
-                <li><h4>Software Engineer Intern, Seagate</h4><p>May 2026 to Nov 2026, Singapore. Moved 5 production pipelines from Oracle to Python and PostgreSQL, built an ASP.NET approval workflow for database changes, and built a C# web app that turned a 30-minute check into a single scan.</p></li>
-                <li><h4>Full-Stack Developer Intern, CyberArmy</h4><p>May 2025 to Aug 2025, Bandung, Indonesia. Built the first version of its Proxy Interceptor, a web security testing tool, in Vue.js, Flask, mitmproxy and Electron, plus a port scanner and a subdomain finder.</p></li>
-                <li><h4>Intelligence Research Assistant, Singapore Armed Forces</h4><p>Jul 2022 to Jul 2024, Singapore. Spatial analysis and mapping with ArcGIS and ERDAS.</p></li>
-                <li><h4>Software Engineer Intern, Centre for Strategic Infocomm Technologies</h4><p>Sep 2021 to Feb 2022, Singapore. Compared Kibana Lens and Tableau for self-service analytics on Elasticsearch.</p></li>
-            </ul>
-            <h3>Projects</h3>
-            <ul class="two">
-                <li><h4><a href="https://github.com/ArrickGit/discord-bot">Discord Music Bot</a></h4><p>Self-hosted, multi-server music bot that learns each person's taste. <b>Python, SQLite, Docker</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/Rift-Rush">Rift Rush</a></h4><p>2.5D action roguelite for Roblox with server-decided damage and rolls. <b>Luau, Rojo</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/openclaw-agent-system">Agent Workflows on OpenClaw</a></h4><p>Scheduled workflows that validate their output before a run counts as done. <b>Python</b></p></li>
-                <li><h4><a href="https://github.com/AY2526S2-CS2103-F09-2/tp">RecruiterPlus</a></h4><p>Desktop app for managing interviews, built by a team of five at NUS. <b>Java</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/Custom-Memory-Card-Game">Custom Memory Card Game</a></h4><p>Match eight pairs against the clock, with your own pictures if you like. <b>Unity, C#</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/Sneeze-Bless-Telegram-Bot">Sneeze Bless Bot</a></h4><p>Telegram bot that scores who says "bless you" first. <b>Python, FastAPI, MongoDB</b></p></li>
-                <li><h4><a href="https://marketplace-monitor-blue.vercel.app">Marketplace Monitor</a></h4><p>Live site charting daily prices of game marketplace items. <b>JavaScript, Chart.js</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/audio-checker">Audio Checker</a></h4><p>Compares voice-over lengths across eight languages. <b>Python</b></p></li>
-            </ul>
-            <h3>Earlier coursework and projects</h3>
-            <ul class="two">
-                <li><h4><a href="#waste-guard">Smart Waste Disposal Guard</a></h4><p>Detects waste around HDB estates. Funded by the town council and NEA. <b>YOLOv3, Jetson Nano</b></p></li>
-                <li><h4><a href="#reminiscence">Intelligent Reminiscence Therapy</a></h4><p>Reads emotions for dementia therapy. Smart Nation Award finalist. <b>Python, Librosa, C#</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/Vaccine-Scheduling-Code-for-Hackathon-2021">Vaccine Scheduling</a></h4><p>2021 hackathon entry by a team of three. <b>Java (JSP), Oracle SQL</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/TP_Java_StampCatalogue">Stamp Catalogue</a></h4><p>Desktop app for keeping a stamp collection. <b>Java</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/TP_AIML_ProjectA">Concrete Strength Predictor</a></h4><p>Neural network with an R² of 0.85 on held-out data. <b>TensorFlow</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/TP_AIML_ProjectB">War and Peace Text Generator</a></h4><p>LSTM networks that write a word at a time. <b>TensorFlow</b></p></li>
-                <li><h4><a href="https://github.com/ArrickGit/TP_C_FinalProject">Broadband Subscriptions in C</a></h4><p>Console program that totals and compares subscriptions. <b>C</b></p></li>
-            </ul>
+            <h3>Spoken</h3>
+            <ul><li>English, Mandarin, elementary Japanese</li></ul>
         </div>
     </div>
 </dialog>

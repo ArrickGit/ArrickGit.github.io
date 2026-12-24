@@ -4,7 +4,7 @@ My personal site: <https://arrickgit.github.io/>. Run and jump through a small S
 
 Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch as it is.
 
-- `index.html`: all the text. Each building opens the `<article>` with the same id, so edit the words here only. The one-page summary (`#summary`) is a shorter copy at the bottom of this file, so update it too when you add a job or project.
+- `index.html`: all the text. Each building opens the `<article>` with the same id, so edit the words here only. The one-page summary (`#summary`) is a shorter copy at the bottom of this file, so update it too when you add a job or a project worth featuring. The roles I'm looking for are in the intro, `#roles`, the contact card and the summary.
 - `town.js`: the street. Add a building by adding an entry to `PLACES` and an article with a matching id.
 - `popup.js`: dialogs that fly out of the button that opened them
 - `script.js`: the memory game and the three project demos
